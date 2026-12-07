@@ -126,14 +126,48 @@ if (string.IsNullOrWhiteSpace(connectionString))
 builder.Services.AddDbContext<NamVietDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// CORS - giữ nguyên chính sách hiện tại
+// CORS - allow local frontend, production domain, and Cloudflare Workers preview (*.workers.dev)
+var configuredCorsOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? Array.Empty<string>();
+var defaultCorsOrigins = new[]
+{
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "https://namvietdesiccant.vn",
+    "https://www.namvietdesiccant.vn"
+};
+var allowedCorsOrigins = defaultCorsOrigins
+    .Concat(configuredCorsOrigins)
+    .Where(o => !string.IsNullOrWhiteSpace(o))
+    .Select(o => o.Trim().TrimEnd('/'))
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToArray();
+
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAll", policy =>
+    options.AddPolicy("AllowFrontend", policy =>
     {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader();
+        policy
+            .SetIsOriginAllowed(origin =>
+            {
+                if (string.IsNullOrWhiteSpace(origin)) return false;
+                if (allowedCorsOrigins.Contains(origin, StringComparer.OrdinalIgnoreCase)) return true;
+
+                // Allow Cloudflare Workers preview domains (*.workers.dev)
+                if (Uri.TryCreate(origin, UriKind.Absolute, out var uri))
+                {
+                    var host = uri.Host;
+                    if (host.EndsWith(".workers.dev", StringComparison.OrdinalIgnoreCase) ||
+                        host.Equals("workers.dev", StringComparison.OrdinalIgnoreCase))
+                    {
+                        return true;
+                    }
+                }
+
+                // Keep backward compatibility in Development
+                return builder.Environment.IsDevelopment();
+            })
+            .AllowAnyMethod()
+            .AllowAnyHeader();
     });
 });
 
@@ -190,7 +224,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseRouting();
 
-app.UseCors("AllowAll");
+app.UseCors("AllowFrontend");
 
 app.UseRateLimiter();
 
