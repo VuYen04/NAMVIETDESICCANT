@@ -38,10 +38,10 @@ export const CustomerAuthModal: React.FC = () => {
     try {
       const res = await loginCustomer(identifier, loginPassword);
       if (!res.success) {
-        setError(res.message || 'ThÃ´ng tin Ä‘Äƒng nháº­p khÃ´ng Ä‘Ãºng.');
+        setError(res.message || 'Thông tin đăng nhập không đúng.');
       }
     } catch (err: any) {
-      setError(err?.message || 'KhÃ´ng thá»ƒ káº¿t ná»‘i Ä‘áº¿n mÃ¡y chá»§. Vui lÃ²ng thá»­ láº¡i sau.');
+      setError(err?.message || 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
     } finally {
       setLoading(false);
     }
@@ -54,10 +54,10 @@ export const CustomerAuthModal: React.FC = () => {
     try {
       const res = await registerCustomer(regForm);
       if (!res.success) {
-        setError(res.message || 'KhÃ´ng thá»ƒ Ä‘Äƒng kÃ½ tÃ i khoáº£n.');
+        setError(res.message || 'Không thể đăng ký tài khoản.');
       }
     } catch (err: any) {
-      setError(err?.message || 'KhÃ´ng thá»ƒ káº¿t ná»‘i Ä‘áº¿n mÃ¡y chá»§. Vui lÃ²ng thá»­ láº¡i sau.');
+      setError(err?.message || 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
     } finally {
       setLoading(false);
     }
@@ -76,7 +76,7 @@ export const CustomerAuthModal: React.FC = () => {
         <button
           onClick={closeAuthModal}
           className="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition cursor-pointer"
-          aria-label="ÄÃ³ng"
+          aria-label="Đóng"
         >
           <X className="w-5 h-5" />
         </button>
@@ -86,7 +86,7 @@ export const CustomerAuthModal: React.FC = () => {
             <User className="w-6 h-6" />
           </div>
           <h2 className="text-lg font-extrabold text-slate-900">
-            {mode === 'login' ? 'ÄÄƒng Nháº­p KhÃ¡ch HÃ ng' : 'ÄÄƒng KÃ½ TÃ i Khoáº£n Mua HÃ ng'}
+            {mode === 'login' ? 'Đăng Nhập Khách Hàng' : 'Đăng Ký Tài Khoản Mua Hàng'}
           </h2>
           {authModalReason && (
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -110,7 +110,7 @@ export const CustomerAuthModal: React.FC = () => {
             }`}
           >
             <LogIn className="w-3.5 h-3.5" />
-            <span>ÄÄƒng nháº­p</span>
+            <span>Đăng nhập</span>
           </button>
           <button
             type="button"
@@ -125,7 +125,7 @@ export const CustomerAuthModal: React.FC = () => {
             }`}
           >
             <UserPlus className="w-3.5 h-3.5" />
-            <span>Táº¡o tÃ i khoáº£n má»›i</span>
+            <span>Tạo tài khoản mới</span>
           </button>
         </div>
 
@@ -140,7 +140,7 @@ export const CustomerAuthModal: React.FC = () => {
           <form onSubmit={handleLoginSubmit} className="space-y-4 text-xs">
             <div>
               <label className="block font-bold text-slate-800 mb-1">
-                Email hoáº·c Sá»‘ Ä‘iá»‡n thoáº¡i <span className="text-rose-500">*</span>
+                Email hoặc số điện thoại <span className="text-rose-500">*</span>
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -149,7 +149,7 @@ export const CustomerAuthModal: React.FC = () => {
                   required
                   value={identifier}
                   onChange={e => setIdentifier(e.target.value)}
-                  placeholder="khachhang@namviet.vn hoáº·c 0908123456"
+                  placeholder="khachhang@namviet.vn hoặc 0908123456"
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white"
                 />
               </div>
@@ -157,7 +157,7 @@ export const CustomerAuthModal: React.FC = () => {
 
             <div>
               <label className="block font-bold text-slate-800 mb-1">
-                Máº­t kháº©u <span className="text-rose-500">*</span>
+                Mật khẩu <span className="text-rose-500">*</span>
               </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -166,7 +166,7 @@ export const CustomerAuthModal: React.FC = () => {
                   required
                   value={loginPassword}
                   onChange={e => setLoginPassword(e.target.value)}
-                  placeholder="Nháº­p máº­t kháº©u"
+                  placeholder="Nhập mật khẩu"
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-900 focus:outline-none focus:border-blue-600 focus:bg-white"
                 />
               </div>
@@ -177,12 +177,12 @@ export const CustomerAuthModal: React.FC = () => {
               disabled={loading}
               className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-xl shadow-md transition cursor-pointer"
             >
-              {loading ? 'Äang Ä‘Äƒng nháº­p...' : 'ÄÄƒng Nháº­p & Tiáº¿p Tá»¥c'}
+              {loading ? 'Đang đăng nhập...' : 'Đăng Nhập & Tiếp Tục'}
             </button>
 
             <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-2">
               <div className="text-[11px] text-slate-600">
-                <span className="font-semibold text-slate-800 block">TÃ i khoáº£n tráº£i nghiá»‡m nhanh:</span>
+                <span className="font-semibold text-slate-800 block">Tài khoản trải nghiệm nhanh:</span>
                 <span>khachhang@namviet.vn / KhachHang@123</span>
               </div>
               <button
@@ -190,7 +190,7 @@ export const CustomerAuthModal: React.FC = () => {
                 onClick={fillDemoCustomer}
                 className="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg border border-blue-200 transition shrink-0 cursor-pointer"
               >
-                Äiá»n nhanh
+                Điền nhanh
               </button>
             </div>
           </form>
@@ -199,21 +199,21 @@ export const CustomerAuthModal: React.FC = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="block font-bold text-slate-800 mb-1">
-                  Há» vÃ  tÃªn <span className="text-rose-500">*</span>
+                  Họ và tên <span className="text-rose-500">*</span>
                 </label>
                 <input
                   type="text"
                   required
                   value={regForm.fullName}
                   onChange={e => setRegForm({ ...regForm, fullName: e.target.value })}
-                  placeholder="Nguyá»…n VÄƒn A"
+                  placeholder="Nguyễn Văn A"
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs"
                 />
               </div>
 
               <div>
                 <label className="block font-bold text-slate-800 mb-1">
-                  Sá»‘ Ä‘iá»‡n thoáº¡i <span className="text-rose-500">*</span>
+                  Số điện thoại <span className="text-rose-500">*</span>
                 </label>
                 <div className="relative">
                   <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
@@ -245,7 +245,7 @@ export const CustomerAuthModal: React.FC = () => {
 
             <div>
               <label className="block font-bold text-slate-800 mb-1">
-                Máº­t kháº©u (tá»‘i thiá»ƒu 6 kÃ½ tá»±) <span className="text-rose-500">*</span>
+                Mật khẩu (tối thiểu 6 ký tự) <span className="text-rose-500">*</span>
               </label>
               <input
                 type="password"
@@ -253,34 +253,34 @@ export const CustomerAuthModal: React.FC = () => {
                 minLength={6}
                 value={regForm.password}
                 onChange={e => setRegForm({ ...regForm, password: e.target.value })}
-                placeholder="Nháº­p máº­t kháº©u báº£o máº­t"
+                placeholder="Nhập mật khẩu bảo mật"
                 className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs"
               />
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">TÃªn cÃ´ng ty (náº¿u cÃ³)</label>
+              <label className="block font-bold text-slate-800 mb-1">Tên công ty (nếu có)</label>
               <div className="relative">
                 <Building2 className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={regForm.companyName}
                   onChange={e => setRegForm({ ...regForm, companyName: e.target.value })}
-                  placeholder="CÃ´ng ty TNHH..."
+                  placeholder="Công ty TNHH..."
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-8 pr-3 py-2 text-xs"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block font-bold text-slate-800 mb-1">Äá»‹a chá»‰ nháº­n hÃ ng</label>
+              <label className="block font-bold text-slate-800 mb-1">Địa chỉ nhận hàng</label>
               <div className="relative">
                 <MapPin className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={regForm.address}
                   onChange={e => setRegForm({ ...regForm, address: e.target.value })}
-                  placeholder="Sá»‘ nhÃ , Ä‘Æ°á»ng, KCN, tá»‰nh/thÃ nh..."
+                  placeholder="Số nhà, đường, KCN, tỉnh/thành..."
                   className="w-full bg-slate-50 border border-slate-300 rounded-xl pl-8 pr-3 py-2 text-xs"
                 />
               </div>
@@ -292,7 +292,7 @@ export const CustomerAuthModal: React.FC = () => {
               className="w-full py-3 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold rounded-xl shadow-md transition cursor-pointer mt-2 flex items-center justify-center gap-1.5"
             >
               <CheckCircle2 className="w-4 h-4" />
-              <span>{loading ? 'Äang táº¡o tÃ i khoáº£n...' : 'ÄÄƒng KÃ½ & Mua HÃ ng Ngay'}</span>
+              <span>{loading ? 'Đang tạo tài khoản...' : 'Đăng Ký & Mua Hàng Ngay'}</span>
             </button>
           </form>
         )}
