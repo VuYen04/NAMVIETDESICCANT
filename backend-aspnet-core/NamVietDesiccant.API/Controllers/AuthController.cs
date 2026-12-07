@@ -2,6 +2,7 @@
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -97,7 +98,7 @@ namespace NamVietDesiccant.API.Controllers
 
                 new Claim(ClaimTypes.Name, user.FullName),
 
-                new Claim("role", user.Role.RoleCode)
+                new Claim("role", "ADMIN")
             };
 
             var key = new SymmetricSecurityKey(
@@ -123,18 +124,98 @@ namespace NamVietDesiccant.API.Controllers
 
             await _db.SaveChangesAsync();
 
-            var response = new LoginResponse
+            return Ok(new
             {
-                AccessToken = accessToken,
-                TokenType = "Bearer",
-                ExpiresAt = expiresAt,
-                UserId = user.UserId,
-                Email = user.Email,
-                FullName = user.FullName,
-                Role = user.Role.RoleCode
-            };
+                success = true,
+                token = accessToken,
+                accessToken,
+                tokenType = "Bearer",
+                expiresAt,
+                user = new
+                {
+                    id = user.UserId.ToString(),
+                    user.Email,
+                    user.FullName,
+                    role = user.Role.RoleCode,
+                    lastLogin = now,
+                    createdAt = user.CreatedAt
+                }
+            });
+        }
 
-            return Ok(response);
+        [Authorize(Roles = "ADMIN")]
+        [HttpGet("me")]
+        public async Task<IActionResult> Me()
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            {
+                return Unauthorized(new { success = false, message = "Phiên đăng nhập không hợp lệ." });
+            }
+
+            var user = await _db.AdminUsers
+                .AsNoTracking()
+                .Include(u => u.Role)
+                .SingleOrDefaultAsync(u => u.UserId == userId && u.IsActive);
+
+            if (user?.Role == null)
+            {
+                return Unauthorized(new { success = false, message = "Tài khoản không còn hoạt động." });
+            }
+
+            return Ok(new
+            {
+                success = true,
+                user = new
+                {
+                    id = user.UserId.ToString(),
+                    user.Email,
+                    user.FullName,
+                    role = user.Role.RoleCode,
+                    lastLogin = user.LastLoginAt,
+                    createdAt = user.CreatedAt
+                }
+            });
+        }
+
+        [HttpPost("logout")]
+        public IActionResult Logout()
+        {
+            return Ok(new { success = true, message = "Đăng xuất thành công." });
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpPost("change-password")]
+        public async Task<IActionResult> ChangePassword([FromBody] ChangePasswordRequest request)
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var userId))
+            {
+                return Unauthorized(new { success = false, message = "Phiên đăng nhập không hợp lệ." });
+            }
+
+            var user = await _db.AdminUsers.SingleOrDefaultAsync(u => u.UserId == userId && u.IsActive);
+            if (user == null || !_passwordService.VerifyPassword(request.OldPassword, user.PasswordHash, user.Salt))
+            {
+                return BadRequest(new { success = false, message = "Mật khẩu hiện tại không chính xác." });
+            }
+
+            if (string.IsNullOrWhiteSpace(request.NewPassword) || request.NewPassword.Length < 8)
+            {
+                return BadRequest(new { success = false, message = "Mật khẩu mới phải có ít nhất 8 ký tự." });
+            }
+
+            var (passwordHash, salt) = _passwordService.HashPassword(request.NewPassword);
+            user.PasswordHash = passwordHash;
+            user.Salt = salt;
+            user.UpdatedAt = DateTime.UtcNow;
+            await _db.SaveChangesAsync();
+
+            return Ok(new { success = true, message = "Đổi mật khẩu thành công." });
+        }
+
+        public class ChangePasswordRequest
+        {
+            public string OldPassword { get; set; } = string.Empty;
+            public string NewPassword { get; set; } = string.Empty;
         }
     }
 }

@@ -22,6 +22,13 @@ namespace NamVietDesiccant.API.Data
         public DbSet<QuotationStatusHistory> QuotationStatusHistories => Set<QuotationStatusHistory>();
         public DbSet<Role> Roles => Set<Role>();
         public DbSet<AdminUser> AdminUsers => Set<AdminUser>();
+        public DbSet<CustomerAccount> CustomerAccounts => Set<CustomerAccount>();
+        public DbSet<SalesStaffAccount> SalesStaffAccounts => Set<SalesStaffAccount>();
+        public DbSet<CustomerOrderRecord> CustomerOrders => Set<CustomerOrderRecord>();
+        public DbSet<CustomerOrderItemRecord> CustomerOrderItems => Set<CustomerOrderItemRecord>();
+        public DbSet<PortalNotification> PortalNotifications => Set<PortalNotification>();
+        public DbSet<CustomerTestimonialRecord> CustomerTestimonials => Set<CustomerTestimonialRecord>();
+        public DbSet<CompanyProfileRecord> CompanyProfiles => Set<CompanyProfileRecord>();
         public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -50,6 +57,37 @@ namespace NamVietDesiccant.API.Data
             modelBuilder.Entity<AdminUser>()
                 .HasIndex(u => u.Email)
                 .IsUnique();
+
+            modelBuilder.Entity<CustomerAccount>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
+
+            modelBuilder.Entity<CustomerAccount>()
+                .HasIndex(u => u.PhoneNumber)
+                .IsUnique();
+
+            modelBuilder.Entity<SalesStaffAccount>()
+                .HasIndex(u => u.PhoneNumber)
+                .IsUnique();
+
+            modelBuilder.Entity<SalesStaffAccount>()
+                .HasIndex(u => u.Email)
+                .IsUnique()
+                .HasFilter("[Email] IS NOT NULL");
+
+            modelBuilder.Entity<CustomerOrderRecord>()
+                .HasIndex(o => o.OrderCode)
+                .IsUnique();
+
+            modelBuilder.Entity<CustomerOrderItemRecord>()
+                .HasOne(i => i.Order)
+                .WithMany(o => o.Items)
+                .HasForeignKey(i => i.OrderId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<CustomerOrderItemRecord>()
+                .Property(i => i.Quantity)
+                .HasPrecision(18, 3);
 
             modelBuilder.Entity<Role>()
                 .HasIndex(r => r.RoleCode)

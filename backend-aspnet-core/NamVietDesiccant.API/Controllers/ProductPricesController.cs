@@ -18,6 +18,84 @@ namespace NamVietDesiccant.API.Controllers
             _context = context;
         }
 
+        [AllowAnonymous]
+        [HttpGet("~/api/prices")]
+        public async Task<IActionResult> GetAllPrices()
+        {
+            var prices = await _context.ProductPrices
+                .AsNoTracking()
+                .Where(price => price.Product != null && price.Product.IsActive)
+                .OrderBy(price => price.ProductId)
+                .ThenBy(price => price.MinQuantity)
+                .Select(price => new
+                {
+                    id = price.PriceId.ToString(),
+                    productId = price.ProductId.ToString(),
+                    price.TierName,
+                    price.MinQuantity,
+                    price.MaxQuantity,
+                    price.Unit,
+                    price.Price,
+                    price.Note
+                })
+                .ToListAsync();
+            return Ok(new { success = true, data = prices });
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpPost("~/api/prices")]
+        public async Task<IActionResult> CreateGlobal([FromBody] GlobalProductPriceRequest request)
+        {
+            var productExists = await _context.Products.AnyAsync(product => product.ProductId == request.ProductId);
+            if (!productExists)
+                return NotFound(new { success = false, message = "Không tìm thấy sản phẩm." });
+            var error = ValidateRequest(request);
+            if (error != null) return BadRequest(new { success = false, message = error });
+
+            var price = new ProductPrice
+            {
+                ProductId = request.ProductId,
+                TierName = request.TierName.Trim(),
+                MinQuantity = request.MinQuantity,
+                MaxQuantity = request.MaxQuantity,
+                Unit = request.Unit.Trim(),
+                Price = request.Price,
+                Note = request.Note?.Trim()
+            };
+            _context.ProductPrices.Add(price);
+            await _context.SaveChangesAsync();
+            return Ok(new { success = true, data = ToResponse(price) });
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpPut("~/api/prices/{priceId:int}")]
+        public async Task<IActionResult> UpdateGlobal(int priceId, [FromBody] ProductPriceRequest request)
+        {
+            var price = await _context.ProductPrices.FindAsync(priceId);
+            if (price == null) return NotFound(new { success = false, message = "Không tìm thấy mức giá." });
+            var error = ValidateRequest(request);
+            if (error != null) return BadRequest(new { success = false, message = error });
+            price.TierName = request.TierName.Trim();
+            price.MinQuantity = request.MinQuantity;
+            price.MaxQuantity = request.MaxQuantity;
+            price.Unit = request.Unit.Trim();
+            price.Price = request.Price;
+            price.Note = request.Note?.Trim();
+            await _context.SaveChangesAsync();
+            return Ok(new { success = true, data = ToResponse(price) });
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpDelete("~/api/prices/{priceId:int}")]
+        public async Task<IActionResult> DeleteGlobal(int priceId)
+        {
+            var price = await _context.ProductPrices.FindAsync(priceId);
+            if (price == null) return NotFound(new { success = false, message = "Không tìm thấy mức giá." });
+            _context.ProductPrices.Remove(price);
+            await _context.SaveChangesAsync();
+            return Ok(new { success = true });
+        }
+
         // GET: api/products/1/prices
         [HttpGet]
         public async Task<IActionResult> GetAll(int productId)
@@ -250,6 +328,18 @@ namespace NamVietDesiccant.API.Controllers
 
             return null;
         }
+
+        private static object ToResponse(ProductPrice price) => new
+        {
+            id = price.PriceId.ToString(),
+            productId = price.ProductId.ToString(),
+            price.TierName,
+            price.MinQuantity,
+            price.MaxQuantity,
+            price.Unit,
+            price.Price,
+            price.Note
+        };
     }
 
     // REQUEST DTO
@@ -272,5 +362,11 @@ namespace NamVietDesiccant.API.Controllers
         public decimal? Price { get; set; }
 
         public string? Note { get; set; }
+    }
+
+    public class GlobalProductPriceRequest : ProductPriceRequest
+    {
+        [Range(1, int.MaxValue)]
+        public int ProductId { get; set; }
     }
 }

@@ -193,10 +193,15 @@ namespace NamVietDesiccant.API.Models
         [MaxLength(500)]
         public string? AttachmentPath { get; set; }
 
+        public int? CustomerId { get; set; }
+        public int? AssignedStaffId { get; set; }
+        public bool IsUrgent { get; set; }
+
         [Required, MaxLength(50)]
         public string Status { get; set; } = "moi_tiep_nhan";
 
         public string? InternalNotes { get; set; }
+        public string? AdminReplyNote { get; set; }
 
         [Column(TypeName = "decimal(18,2)")]
         public decimal? QuotedTotalAmount { get; set; }
@@ -204,6 +209,7 @@ namespace NamVietDesiccant.API.Models
         [MaxLength(150)]
         public string? AssignedStaff { get; set; }
 
+        public DateTime? QuotedAt { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
 
@@ -323,6 +329,254 @@ namespace NamVietDesiccant.API.Models
 
         [ForeignKey(nameof(RoleId))]
         public virtual Role? Role { get; set; }
+    }
+
+    [Table("CustomerAccounts")]
+    public class CustomerAccount
+    {
+        [Key]
+        public int CustomerId { get; set; }
+
+        [Required, MaxLength(150)]
+        public string FullName { get; set; } = string.Empty;
+
+        [Required, MaxLength(20)]
+        public string PhoneNumber { get; set; } = string.Empty;
+
+        [Required, MaxLength(150)]
+        public string Email { get; set; } = string.Empty;
+
+        [MaxLength(200)]
+        public string? CompanyName { get; set; }
+
+        [MaxLength(50)]
+        public string? TaxCode { get; set; }
+
+        [MaxLength(300)]
+        public string? Address { get; set; }
+
+        [Required, MaxLength(500)]
+        public string PasswordHash { get; set; } = string.Empty;
+
+        [Required, MaxLength(100)]
+        public string Salt { get; set; } = string.Empty;
+
+        public bool IsActive { get; set; } = true;
+        public DateTime? LastLoginAt { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+    }
+
+    [Table("SalesStaffAccounts")]
+    public class SalesStaffAccount
+    {
+        [Key]
+        public int StaffId { get; set; }
+
+        [Required, MaxLength(150)]
+        public string FullName { get; set; } = string.Empty;
+
+        [Required, MaxLength(150)]
+        public string RoleTitle { get; set; } = string.Empty;
+
+        [Required, MaxLength(20)]
+        public string PhoneNumber { get; set; } = string.Empty;
+
+        [MaxLength(255)]
+        public string? ZaloUrl { get; set; }
+
+        [MaxLength(150)]
+        public string? Email { get; set; }
+
+        [Required, MaxLength(150)]
+        public string Region { get; set; } = string.Empty;
+
+        public bool IsActive { get; set; } = true;
+        public bool IsDefault { get; set; }
+
+        [Required, MaxLength(500)]
+        public string PasswordHash { get; set; } = string.Empty;
+
+        [Required, MaxLength(100)]
+        public string Salt { get; set; } = string.Empty;
+
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+    }
+
+    [Table("CustomerOrders")]
+    public class CustomerOrderRecord
+    {
+        [Key]
+        public int OrderId { get; set; }
+
+        [Required, MaxLength(50)]
+        public string OrderCode { get; set; } = string.Empty;
+
+        public int? CustomerId { get; set; }
+
+        [Required, MaxLength(150)]
+        public string CustomerName { get; set; } = string.Empty;
+
+        [Required, MaxLength(20)]
+        public string PhoneNumber { get; set; } = string.Empty;
+
+        [MaxLength(150)]
+        public string? Email { get; set; }
+
+        [MaxLength(200)]
+        public string? CompanyName { get; set; }
+
+        [MaxLength(50)]
+        public string? TaxCode { get; set; }
+
+        [Required, MaxLength(300)]
+        public string Address { get; set; } = string.Empty;
+
+        public string? Notes { get; set; }
+
+        [Required, MaxLength(50)]
+        public string PaymentMethod { get; set; } = "cod";
+
+        [Required, MaxLength(50)]
+        public string PaymentStatus { get; set; } = "chua_thanh_toan";
+
+        public bool IsPaid { get; set; }
+        public DateTime? PaidAt { get; set; }
+
+        [Required, MaxLength(50)]
+        public string Status { get; set; } = "cho_xac_nhan";
+
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal Subtotal { get; set; }
+
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal ShippingFee { get; set; }
+
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal Discount { get; set; }
+
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal TotalAmount { get; set; }
+
+        public string? InternalNotes { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
+
+        public virtual ICollection<CustomerOrderItemRecord> Items { get; set; } = new List<CustomerOrderItemRecord>();
+    }
+
+    [Table("CustomerOrderItems")]
+    public class CustomerOrderItemRecord
+    {
+        [Key]
+        public int OrderItemId { get; set; }
+
+        public int OrderId { get; set; }
+        public int? ProductId { get; set; }
+
+        [Required, MaxLength(50)]
+        public string ProductCode { get; set; } = string.Empty;
+
+        [Required, MaxLength(255)]
+        public string ProductName { get; set; } = string.Empty;
+
+        [Required, MaxLength(500)]
+        public string ImageUrl { get; set; } = string.Empty;
+
+        [MaxLength(150)]
+        public string? PackagingType { get; set; }
+
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal Price { get; set; }
+
+        [Column(TypeName = "decimal(18,3)")]
+        public decimal Quantity { get; set; }
+
+        [Required, MaxLength(50)]
+        public string Unit { get; set; } = "kg";
+
+        [Column(TypeName = "decimal(18,2)")]
+        public decimal LineTotal { get; set; }
+
+        [ForeignKey(nameof(OrderId))]
+        public virtual CustomerOrderRecord? Order { get; set; }
+    }
+
+    [Table("PortalNotifications")]
+    public class PortalNotification
+    {
+        [Key]
+        public int NotificationId { get; set; }
+
+        [Required, MaxLength(20)]
+        public string RecipientType { get; set; } = string.Empty;
+
+        [MaxLength(50)]
+        public string? RecipientId { get; set; }
+
+        [MaxLength(20)]
+        public string? RecipientPhone { get; set; }
+
+        [MaxLength(150)]
+        public string? RecipientEmail { get; set; }
+
+        [Required, MaxLength(255)]
+        public string Title { get; set; } = string.Empty;
+
+        [Required]
+        public string Message { get; set; } = string.Empty;
+
+        [Required, MaxLength(50)]
+        public string Type { get; set; } = string.Empty;
+
+        [MaxLength(50)]
+        public string? RelatedId { get; set; }
+
+        [MaxLength(50)]
+        public string? RelatedCode { get; set; }
+
+        public bool IsRead { get; set; }
+        public string ChannelStatusJson { get; set; } = "{}";
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    }
+
+    [Table("CustomerTestimonials")]
+    public class CustomerTestimonialRecord
+    {
+        [Key]
+        public int TestimonialId { get; set; }
+
+        [Required, MaxLength(150)]
+        public string CustomerName { get; set; } = string.Empty;
+
+        [Required, MaxLength(200)]
+        public string CompanyName { get; set; } = string.Empty;
+
+        [Required, MaxLength(150)]
+        public string Position { get; set; } = string.Empty;
+
+        [Required, MaxLength(150)]
+        public string Industry { get; set; } = string.Empty;
+
+        [Required]
+        public string Feedback { get; set; } = string.Empty;
+
+        public int Rating { get; set; } = 5;
+        public bool IsDisplayed { get; set; } = true;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    }
+
+    [Table("CompanyProfiles")]
+    public class CompanyProfileRecord
+    {
+        [Key]
+        public int CompanyProfileId { get; set; }
+
+        [Required]
+        public string ProfileJson { get; set; } = "{}";
+
+        public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
     }
 
     [Table("ContactMessages")]

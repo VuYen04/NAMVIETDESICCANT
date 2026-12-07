@@ -1,10 +1,12 @@
 using System.Security.Claims;
+using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using NamVietDesiccant.API.Data;
 using NamVietDesiccant.API.Models;
+using NamVietDesiccant.API.Services;
 using System.ComponentModel.DataAnnotations;
 
 namespace NamVietDesiccant.API.Controllers
@@ -124,6 +126,10 @@ namespace NamVietDesiccant.API.Controllers
                     ? null
                     : request.AdditionalNotes.Trim(),
 
+                CustomerId = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var customerId) &&
+                    User.IsInRole("CUSTOMER") ? customerId : null,
+                AssignedStaffId = request.AssignedStaffId,
+                IsUrgent = request.IsUrgent,
                 Status = "moi_tiep_nhan",
                 CreatedAt = now,
                 UpdatedAt = now
@@ -156,9 +162,18 @@ namespace NamVietDesiccant.API.Controllers
                 });
             }
 
+            if (request.AssignedStaffId.HasValue)
+            {
+                var assignedStaff = await _context.SalesStaffAccounts
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(staff => staff.StaffId == request.AssignedStaffId.Value && staff.IsActive);
+                if (assignedStaff != null) quotation.AssignedStaff = assignedStaff.FullName;
+            }
+
             // Lưu vào database
             _context.Quotations.Add(quotation);
             await _context.SaveChangesAsync();
+            await _context.Entry(quotation).Collection(item => item.StatusHistories).LoadAsync();
 
             return CreatedAtAction(
                 nameof(GetById),
@@ -167,87 +182,128 @@ namespace NamVietDesiccant.API.Controllers
                 {
                     success = true,
                     message = "Gửi yêu cầu báo giá thành công.",
-                    data = new
-                    {
-                        quotation.QuotationId,
-                        quotation.RequestCode,
-                        quotation.Status,
-                        quotation.CreatedAt
-                    }
+                    data = QuotationResponseMapper.ToResponse(quotation)
                 });
+        }
+
+        [Authorize(Roles = "CUSTOMER")]
+        [HttpGet("my")]
+        public async Task<IActionResult> GetMine()
+        {
+            if (!int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var customerId))
+                return Unauthorized(new { success = false, message = "Phiên đăng nhập khách hàng không hợp lệ." });
+
+            var quotations = await _context.Quotations
+                .AsNoTracking()
+                .Include(item => item.Items)
+                .Include(item => item.StatusHistories)
+                .Where(item => item.CustomerId == customerId)
+                .OrderByDescending(item => item.CreatedAt)
+                .ToListAsync();
+            return Ok(new { success = true, data = quotations.Select(QuotationResponseMapper.ToResponse) });
+        }
+
+        [AllowAnonymous]
+        [HttpGet("lookup")]
+        public async Task<IActionResult> Lookup([FromQuery] string code, [FromQuery] string phone)
+        {
+            if (string.IsNullOrWhiteSpace(code) || string.IsNullOrWhiteSpace(phone))
+                return BadRequest(new { success = false, message = "Vui lòng cung cấp Mã báo giá và Số điện thoại để tra cứu." });
+
+            var quotations = await _context.Quotations
+                .AsNoTracking()
+                .Include(item => item.Items)
+                .Include(item => item.StatusHistories)
+                .Where(item => item.RequestCode == code.Trim() && item.PhoneNumber == phone.Trim())
+                .ToListAsync();
+            return Ok(new { success = true, data = quotations.Select(QuotationResponseMapper.ToResponse) });
         }
 
         // GET: api/quotations
         // Lấy danh sách yêu cầu báo giá
         [Authorize(Roles = "ADMIN")]
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll(
+            [FromQuery] string? status,
+            [FromQuery] string? search,
+            [FromQuery] DateTime? startDate,
+            [FromQuery] DateTime? endDate,
+            [FromQuery] bool urgentOnly = false,
+            [FromQuery] int? staffId = null)
         {
-            var quotations = await _context.Quotations
-                .AsNoTracking()
-                .OrderByDescending(q => q.CreatedAt)
-                .Select(q => new
-                {
-                    q.QuotationId,
-                    q.RequestCode,
-                    q.CustomerName,
-                    q.CompanyName,
-                    q.PhoneNumber,
-                    q.Email,
-                    q.Status,
-                    q.CreatedAt,
-                    ItemCount = q.Items.Count
-                })
+            var query = _context.Quotations.AsNoTracking().AsQueryable();
+            if (!string.IsNullOrWhiteSpace(status)) query = query.Where(item => item.Status == status);
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                var term = search.Trim();
+                query = query.Where(item =>
+                    item.RequestCode.Contains(term) ||
+                    item.CustomerName.Contains(term) ||
+                    item.CompanyName.Contains(term) ||
+                    item.PhoneNumber.Contains(term));
+            }
+            if (startDate.HasValue) query = query.Where(item => item.CreatedAt >= startDate.Value);
+            if (endDate.HasValue) query = query.Where(item => item.CreatedAt < endDate.Value.Date.AddDays(1));
+            if (urgentOnly) query = query.Where(item => item.IsUrgent);
+            if (staffId.HasValue) query = query.Where(item => item.AssignedStaffId == staffId.Value);
+
+            var quotations = await query
+                .Include(item => item.Items)
+                .Include(item => item.StatusHistories)
+                .OrderByDescending(item => item.CreatedAt)
                 .ToListAsync();
 
             return Ok(new
             {
                 success = true,
                 total = quotations.Count,
-                data = quotations
+                data = quotations.Select(QuotationResponseMapper.ToResponse)
             });
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpGet("export/excel")]
+        public async Task<IActionResult> ExportExcel()
+        {
+            var quotations = await _context.Quotations
+                .AsNoTracking()
+                .Include(item => item.Items)
+                .OrderByDescending(item => item.CreatedAt)
+                .ToListAsync();
+
+            var rows = new List<string>
+            {
+                "Ma bao gia,Khach hang,Cong ty,So dien thoai,Email,Trang thai,San pham,So luong,Don vi,Ngay tao"
+            };
+            foreach (var quotation in quotations)
+            {
+                var items = quotation.Items.Count == 0 ? new QuotationItem[] { new() } : quotation.Items;
+                foreach (var item in items)
+                {
+                    rows.Add(string.Join(",", new[]
+                    {
+                        quotation.RequestCode, quotation.CustomerName, quotation.CompanyName,
+                        quotation.PhoneNumber, quotation.Email, quotation.Status, item.ProductName,
+                        item.Quantity.ToString(), item.Unit, quotation.CreatedAt.ToString("O")
+                    }.Select(CsvEscape)));
+                }
+            }
+
+            var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(string.Join("\r\n", rows))).ToArray();
+            return File(bytes, "text/csv; charset=utf-8", $"NamViet_BaoGia_{DateTime.UtcNow:yyyyMMddHHmmss}.csv");
         }
 
         // GET: api/quotations/{id}
         // Xem chi tiết yêu cầu báo giá
-        [Authorize(Roles = "ADMIN")]
+        [Authorize]
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
             var quotation = await _context.Quotations
                 .AsNoTracking()
+                .Include(q => q.Items)
+                .Include(q => q.StatusHistories)
                 .Where(q => q.QuotationId == id)
-                .Select(q => new
-                {
-                    q.QuotationId,
-                    q.RequestCode,
-                    q.CustomerName,
-                    q.CompanyName,
-                    q.PhoneNumber,
-                    q.Email,
-                    q.Address,
-                    q.IntendedUse,
-                    q.TechnicalRequirements,
-                    q.AdditionalNotes,
-                    q.Status,
-                    q.InternalNotes,
-                    q.QuotedTotalAmount,
-                    q.AssignedStaff,
-                    q.CreatedAt,
-                    q.UpdatedAt,
-
-                    Items = q.Items.Select(item => new
-                    {
-                        item.QuotationItemId,
-                        item.ProductId,
-                        item.ProductCode,
-                        item.ProductName,
-                        item.PackagingType,
-                        item.Quantity,
-                        item.Unit,
-                        item.ItemNote
-                    }).ToList()
-                })
                 .FirstOrDefaultAsync();
 
             if (quotation == null)
@@ -259,11 +315,95 @@ namespace NamVietDesiccant.API.Controllers
                 });
             }
 
+            if (User.IsInRole("CUSTOMER"))
+            {
+                var ownsQuote = int.TryParse(User.FindFirstValue(ClaimTypes.NameIdentifier), out var customerId)
+                    && (quotation.CustomerId == customerId ||
+                        await _context.CustomerAccounts.AnyAsync(customer =>
+                            customer.CustomerId == customerId && customer.PhoneNumber == quotation.PhoneNumber));
+                if (!ownsQuote) return Forbid();
+            }
+
+            return Ok(new { success = true, data = QuotationResponseMapper.ToResponse(quotation) });
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpPut("{id:int}")]
+        public async Task<IActionResult> UpdateDetails(int id, [FromBody] UpdateQuotationDetailsRequest request)
+        {
+            var quotation = await _context.Quotations.FindAsync(id);
+            if (quotation == null) return NotFound(new { success = false, message = "Không tìm thấy báo giá." });
+            if (request.QuotedTotalAmount < 0)
+                return BadRequest(new { success = false, message = "Giá trị báo giá không được âm." });
+
+            if (request.InternalNotes != null) quotation.InternalNotes = request.InternalNotes;
+            if (request.AdminReplyNote != null) quotation.AdminReplyNote = request.AdminReplyNote;
+            if (request.QuotedTotalAmount.HasValue) quotation.QuotedTotalAmount = request.QuotedTotalAmount;
+            if (request.AssignedStaffId.HasValue)
+            {
+                var staff = await _context.SalesStaffAccounts.FindAsync(request.AssignedStaffId.Value);
+                if (staff == null) return BadRequest(new { success = false, message = "Nhân viên được phân công không tồn tại." });
+                quotation.AssignedStaffId = staff.StaffId;
+                quotation.AssignedStaff = staff.FullName;
+            }
+            if (request.AssignedStaff != null) quotation.AssignedStaff = request.AssignedStaff;
+            quotation.UpdatedAt = DateTime.UtcNow;
+            await _context.SaveChangesAsync();
+            await _context.Entry(quotation).Collection(item => item.Items).LoadAsync();
+            await _context.Entry(quotation).Collection(item => item.StatusHistories).LoadAsync();
+            return Ok(new { success = true, data = QuotationResponseMapper.ToResponse(quotation), message = "Cập nhật thông tin báo giá thành công." });
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpPost("{id:int}/reply")]
+        public async Task<IActionResult> Reply(int id, [FromBody] UpdateQuotationDetailsRequest request)
+        {
+            var quotation = await _context.Quotations.FindAsync(id);
+            if (quotation == null) return NotFound(new { success = false, message = "Không tìm thấy yêu cầu báo giá." });
+            if (request.QuotedTotalAmount < 0)
+                return BadRequest(new { success = false, message = "Giá trị báo giá phải là số hợp lệ." });
+            if (!string.IsNullOrWhiteSpace(request.Status) && !IsValidStatus(request.Status))
+                return BadRequest(new { success = false, message = "Trạng thái báo giá không hợp lệ." });
+
+            quotation.QuotedTotalAmount = request.QuotedTotalAmount ?? quotation.QuotedTotalAmount;
+            quotation.AdminReplyNote = request.AdminReplyNote ?? quotation.AdminReplyNote;
+            quotation.InternalNotes = request.InternalNotes ?? quotation.InternalNotes;
+            quotation.QuotedAt = DateTime.UtcNow;
+            var status = request.Status ?? "da_gui_bao_gia";
+            if (quotation.Status != status)
+            {
+                quotation.Status = status;
+                _context.QuotationStatusHistories.Add(new QuotationStatusHistory
+                {
+                    QuotationId = quotation.QuotationId,
+                    Status = status,
+                    ChangedBy = User.FindFirstValue(ClaimTypes.Name),
+                    Note = quotation.AdminReplyNote,
+                    ChangedAt = DateTime.UtcNow
+                });
+            }
+            quotation.UpdatedAt = DateTime.UtcNow;
+            await _context.SaveChangesAsync();
+            await _context.Entry(quotation).Collection(item => item.Items).LoadAsync();
+            await _context.Entry(quotation).Collection(item => item.StatusHistories).LoadAsync();
             return Ok(new
             {
                 success = true,
-                data = quotation
+                message = "Đã lưu phản hồi báo giá và thông báo trực tuyến tới khách hàng.",
+                data = QuotationResponseMapper.ToResponse(quotation),
+                emailNote = "Chưa cấu hình gửi email."
             });
+        }
+
+        [Authorize(Roles = "ADMIN")]
+        [HttpDelete("{id:int}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var quotation = await _context.Quotations.FindAsync(id);
+            if (quotation == null) return NotFound(new { success = false, message = "Không tìm thấy báo giá." });
+            _context.Quotations.Remove(quotation);
+            await _context.SaveChangesAsync();
+            return Ok(new { success = true, message = "Đã xóa yêu cầu báo giá." });
         }
 
 // GET: api/quotations/{id}/history
@@ -332,25 +472,15 @@ public async Task<IActionResult> UpdateStatus(
         });
     }
 
-    var allowedStatuses = new[]
-    {
-        "moi_tiep_nhan",
-        "dang_xu_ly",
-        "da_bao_gia",
-        "hoan_tat",
-        "tu_choi"
-    };
-
     var newStatus = request.Status?.Trim();
 
-    if (string.IsNullOrWhiteSpace(newStatus) ||
-        !allowedStatuses.Contains(newStatus))
+    if (string.IsNullOrWhiteSpace(newStatus) || !IsValidStatus(newStatus))
     {
         return BadRequest(new
         {
             success = false,
             message = "Trạng thái không hợp lệ.",
-            allowedStatuses
+            allowedStatuses = new[] { "moi_tiep_nhan", "dang_xu_ly", "da_lien_he", "da_gui_bao_gia", "da_hoan_thanh", "da_huy" }
         });
     }
 
@@ -439,6 +569,13 @@ public async Task<IActionResult> UpdateStatus(
     }
 }
 
+        private static bool IsValidStatus(string status) => new[]
+        {
+            "moi_tiep_nhan", "dang_xu_ly", "da_lien_he", "da_gui_bao_gia", "da_hoan_thanh", "da_huy"
+        }.Contains(status, StringComparer.Ordinal);
+
+        private static string CsvEscape(string value) => $"\"{value.Replace("\"", "\"\"")}\"";
+
         // Sinh mã yêu cầu báo giá
         private string GenerateRequestCode()
         {
@@ -479,6 +616,9 @@ public async Task<IActionResult> UpdateStatus(
         [StringLength(4000)]
         public string? AdditionalNotes { get; set; }
 
+        public bool IsUrgent { get; set; }
+        public int? AssignedStaffId { get; set; }
+
         [Required, MinLength(1)]
         public List<CreateQuotationItemRequest> Items { get; set; } = new();
     }
@@ -510,6 +650,16 @@ public class UpdateQuotationStatusRequest
 
     [StringLength(500)]
     public string? Note { get; set; }
+}
+
+public class UpdateQuotationDetailsRequest
+{
+    public string? InternalNotes { get; set; }
+    public string? AdminReplyNote { get; set; }
+    public decimal? QuotedTotalAmount { get; set; }
+    public string? AssignedStaff { get; set; }
+    public int? AssignedStaffId { get; set; }
+    public string? Status { get; set; }
 }
 }
 

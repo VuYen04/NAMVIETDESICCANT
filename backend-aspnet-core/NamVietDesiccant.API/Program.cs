@@ -17,6 +17,7 @@ builder.Services.AddEndpointsApiExplorer();
 
 // Password service
 builder.Services.AddScoped<PasswordService>();
+builder.Services.AddScoped<JwtTokenService>();
 
 // JWT configuration
 var jwtKey = builder.Configuration["Jwt:Key"];
