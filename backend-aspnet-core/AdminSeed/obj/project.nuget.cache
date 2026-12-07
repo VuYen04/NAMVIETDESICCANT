@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "dgSpecHash": "TzgdlHNU5HM=",
+  "success": false,
+  "projectFilePath": "D:\\NAMVIET\\Website\\nam-viet-desiccant\\backend-aspnet-core\\AdminSeed\\AdminSeed.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.33\\microsoft.netcore.app.ref.8.0.33.nupkg.sha512",
+    "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.33\\microsoft.windowsdesktop.app.ref.8.0.33.nupkg.sha512",
+    "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.33\\microsoft.aspnetcore.app.ref.8.0.33.nupkg.sha512",
+    "C:\\Users\\ADMIN\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.33\\microsoft.netcore.app.host.win-x64.8.0.33.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1201",
+      "level": "Error",
+      "message": "Project NamVietDesiccant.API is not compatible with net8.0 (.NETCoreApp,Version=v8.0). Project NamVietDesiccant.API supports: net10.0 (.NETCoreApp,Version=v10.0)",
+      "projectPath": "D:\\NAMVIET\\Website\\nam-viet-desiccant\\backend-aspnet-core\\AdminSeed\\AdminSeed.csproj",
+      "filePath": "D:\\NAMVIET\\Website\\nam-viet-desiccant\\backend-aspnet-core\\AdminSeed\\AdminSeed.csproj",
+      "libraryId": "NamVietDesiccant.API",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

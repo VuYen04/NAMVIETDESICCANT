@@ -1,0 +1,1364 @@
+{
+  "categories": [
+    {
+      "id": "cat-1",
+      "name": "Hạt hút ẩm Silica Gel trắng",
+      "slug": "silica-gel-trang",
+      "description": "Hạt hút ẩm Silica Gel trong suốt, độ tinh khiết cao, khả năng hấp phụ ẩm từ 35-40% trọng lượng.",
+      "iconName": "Droplets",
+      "orderIndex": 1,
+      "isActive": true
+    },
+    {
+      "id": "cat-2",
+      "name": "Hạt hút ẩm Silica Gel chỉ thị màu",
+      "slug": "silica-gel-chi-thi-mau",
+      "description": "Silica Gel đổi màu từ Xanh sang Hồng hoặc từ Cam sang Xanh đậm khi bão hòa độ ẩm.",
+      "iconName": "Sparkles",
+      "orderIndex": 2,
+      "isActive": true
+    },
+    {
+      "id": "cat-3",
+      "name": "Hạt hút ẩm Clay (Đất sét hoạt tính)",
+      "slug": "hat-hut-am-clay",
+      "description": "Hút ẩm nguồn gốc khoáng sét Montmorillonite tự nhiên, thân thiện môi trường, chi phí tối ưu.",
+      "iconName": "Mountain",
+      "orderIndex": 3,
+      "isActive": true
+    },
+    {
+      "id": "cat-4",
+      "name": "Hạt hút ẩm Molecular Sieve (Sàng phân tử)",
+      "slug": "molecular-sieve",
+      "description": "Vật liệu hấp phụ chọn lọc 3A, 4A, 13X, hút ẩm sâu đến điểm sương -80°C.",
+      "iconName": "Cpu",
+      "orderIndex": 4,
+      "isActive": true
+    },
+    {
+      "id": "cat-5",
+      "name": "Hạt hút ẩm Calcium Chloride (Hút ẩm mạnh)",
+      "slug": "calcium-chloride",
+      "description": "Hút ẩm CaCl2 biến thành dạng gel cô đặc, khả năng hút ẩm vượt trội lên tới 250-300% trọng lượng.",
+      "iconName": "Container",
+      "orderIndex": 5,
+      "isActive": true
+    },
+    {
+      "id": "cat-6",
+      "name": "Túi hút ẩm đóng gói sẵn",
+      "slug": "tui-hut-am-dong-goi",
+      "description": "Quy cách từ 1g, 2g, 5g, 10g đến 1000g, màng vải không dệt Spunbond, giấy Tyvek, màng OPP.",
+      "iconName": "Package",
+      "orderIndex": 6,
+      "isActive": true
+    },
+    {
+      "id": "cat-7",
+      "name": "Dây treo Container & Phụ kiện hút ẩm",
+      "slug": "day-treo-container-phu-kien",
+      "description": "Dây treo container 1kg - 2kg có móc treo tiện lợi và Thẻ chỉ thị đo độ ẩm 3-spot, 6-spot.",
+      "iconName": "Truck",
+      "orderIndex": 7,
+      "isActive": true
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-sg-01",
+      "code": "NV-SGW-25K",
+      "name": "Hạt Hút Ẩm Silica Gel Trắng Nguyên Bao 25Kg",
+      "slug": "hat-hut-am-silica-gel-trang-25kg",
+      "categoryId": "cat-1",
+      "categoryName": "Hạt hút ẩm Silica Gel trắng",
+      "shortDescription": "Silica Gel trắng kích cỡ hạt 2-4mm, độ hút ẩm ≥ 35% tại 90% RH. Đóng bao 25kg chuẩn xuất khẩu.",
+      "description": "Hạt hút ẩm Silica Gel trắng Nam Việt được nhập khẩu chính ngạch với độ tinh khiết cao (SiO2 ≥ 99.2%). Hạt tròn đều, không vỡ vụn, không sinh bụi, độ bền cơ học cao. Sản phẩm đạt tiêu chuẩn kiểm nghiệm an toàn RoHS, REACH, Halogen-Free, an toàn khi sử dụng trong ngành dệt may, da giày, linh kiện điện tử và dược phẩm.",
+      "imageUrl": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80",
+      "additionalImages": [
+        "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80"
+      ],
+      "specs": [
+        {
+          "property": "Hàm lượng SiO2",
+          "value": "≥ 99.2%"
+        },
+        {
+          "property": "Kích thước hạt",
+          "value": "2.0 - 4.0 mm (hoặc 1.0 - 3.0 mm tùy chọn)"
+        },
+        {
+          "property": "Tỷ lệ hút ẩm (RH=20%)",
+          "value": "≥ 10.5%"
+        },
+        {
+          "property": "Tỷ lệ hút ẩm (RH=50%)",
+          "value": "≥ 23.0%"
+        },
+        {
+          "property": "Tỷ lệ hút ẩm (RH=90%)",
+          "value": "≥ 35.5%"
+        },
+        {
+          "property": "Độ ẩm ban đầu",
+          "value": "≤ 1.5%"
+        },
+        {
+          "property": "Độ pH dung dịch",
+          "value": "4.0 - 7.0"
+        },
+        {
+          "property": "Tiêu chuẩn",
+          "value": "RoHS 2.0, REACH, ISO 9001:2015"
+        }
+      ],
+      "packaging": [
+        {
+          "size": "Bao 25kg",
+          "material": "Bao PP dệt có lót PE chống ẩm 2 lớp",
+          "packingType": "Bao nguyên kiện"
+        },
+        {
+          "size": "Pallet 1 tấn",
+          "material": "40 bao x 25kg quấn màng co PE bảo vệ",
+          "packingType": "Pallet gỗ hun trùng ISPM 15"
+        }
+      ],
+      "applications": [
+        "Bảo quản linh kiện điện tử, vi mạch, máy móc chính xác",
+        "Đóng gói xuất khẩu hàng may mặc, giày da, túi xách cao cấp",
+        "Chống ẩm kho bảo quản nông sản khô, bánh kẹo, dược phẩm",
+        "Bảo quản thiết bị quang học, ống kính máy ảnh, đồ thủ công mỹ nghệ"
+      ],
+      "advantages": [
+        "Khả năng hấp thụ hơi nước nhanh và dung lượng cao",
+        "Hạt rắn chắc, chống ma sát mài mòn, tỷ lệ vỡ vụn < 0.2%",
+        "Không độc hại, không ăn mòn kim loại, không sinh nhiệt",
+        "Đầy đủ hồ sơ CO/CQ, MSDS, Test Report của SGS / Intertek"
+      ],
+      "storageInstructions": "Bảo quản nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp. Luôn buộc kín miệng bao sau khi mở lấy hàng.",
+      "basePrice": 28000,
+      "priceUnit": "kg",
+      "stockStatus": "in_stock",
+      "stockQuantityNote": "Sẵn hàng kho Hà Nội và TP.HCM (Sản lượng cung ứng > 200 tấn/tháng)",
+      "isFeatured": true,
+      "isActive": true,
+      "createdAt": "2026-01-15T08:00:00Z",
+      "updatedAt": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "prod-sg-02",
+      "code": "NV-SGB-BLUE",
+      "name": "Hạt Hút Ẩm Silica Gel Chỉ Thị Màu Xanh (Blue Silica Gel)",
+      "slug": "silica-gel-chi-thi-mau-xanh",
+      "categoryId": "cat-2",
+      "categoryName": "Hạt hút ẩm Silica Gel chỉ thị màu",
+      "shortDescription": "Hạt hút ẩm đổi màu từ Xanh dương sang Hồng phấn khi no ẩm, dễ dàng theo dõi trực quan.",
+      "description": "Silica Gel Xanh được tẩm muối chỉ thị Cobalt Chloride, khi ở trạng thái khô có màu xanh coban đậm đặc trưng. Khi hấp phụ ẩm đạt mức bão hòa, hạt chuyển dần sang màu hồng phấn hoặc tím nhạt, báo hiệu cần thay thế hoặc sấy hoàn nguyên.",
+      "imageUrl": "https://images.unsplash.com/photo-1579165466791-788226ab77b6?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        {
+          "property": "Thành phần",
+          "value": "SiO2 + Chỉ thị màu Cobalt Chloride"
+        },
+        {
+          "property": "Màu trạng thái khô",
+          "value": "Xanh dương đậm (Dark Blue)"
+        },
+        {
+          "property": "Màu khi no ẩm",
+          "value": "Hồng phấn / Tím nhạt (Pink)"
+        },
+        {
+          "property": "Kích thước hạt",
+          "value": "2.0 - 5.0 mm"
+        },
+        {
+          "property": "Khả năng hút ẩm",
+          "value": "≥ 28% tại RH=80%"
+        },
+        {
+          "property": "Khả năng hoàn nguyên",
+          "value": "Sấy ở 120°C - 150°C tái sử dụng nhiều lần"
+        }
+      ],
+      "packaging": [
+        {
+          "size": "Bao 25kg",
+          "material": "Bao nhựa PE chống ẩm kín khí",
+          "packingType": "Bao nguyên thùng"
+        },
+        {
+          "size": "Hộp 1kg / 5kg",
+          "material": "Hộp nhựa PE niêm phong",
+          "packingType": "Thùng carton"
+        }
+      ],
+      "applications": [
+        "Máy biến áp điện lực và bình thở máy biến thế",
+        "Tủ điện công nghiệp, trạm viễn thông ngoài trời",
+        "Hộp chống ẩm bảo quản máy ảnh, ống kính và thiết bị phòng thí nghiệm",
+        "Pha trộn tỷ lệ 5-10% với Silica Gel trắng để theo dõi độ ẩm buồng chứa"
+      ],
+      "advantages": [
+        "Nhận biết độ bão hòa ẩm tức thì bằng mắt thường không cần máy đo",
+        "Độ nhạy chuyển màu cao, rõ ràng",
+        "Có thể tái sinh nhiều lần bằng nhiệt giúp tiết kiệm chi phí"
+      ],
+      "storageInstructions": "Bảo quản nơi tuyệt đối khô ráo, đậy kín nắp/buộc miệng túi ngay sau khi sử dụng để tránh chuyển màu sớm.",
+      "basePrice": 45000,
+      "priceUnit": "kg",
+      "stockStatus": "in_stock",
+      "stockQuantityNote": "Sẵn hàng kho 50 tấn",
+      "isFeatured": true,
+      "isActive": true,
+      "createdAt": "2026-02-10T08:00:00Z",
+      "updatedAt": "2026-11-05T09:30:00Z"
+    },
+    {
+      "id": "prod-sg-03",
+      "code": "NV-SGO-ORANGE",
+      "name": "Hạt Hút Ẩm Silica Gel Chỉ Thị Màu Cam Không Độc Hại",
+      "slug": "silica-gel-chi-thi-mau-cam-an-toan",
+      "categoryId": "cat-2",
+      "categoryName": "Hạt hút ẩm Silica Gel chỉ thị màu",
+      "shortDescription": "Chỉ thị màu Cam đổi sang Xanh lục khi hút ẩm, không chứa kim loại nặng DMF/Cobalt, đạt chuẩn EU.",
+      "description": "Sản phẩm Silica Gel Cam sử dụng chất chỉ thị hữu cơ an toàn Methyl Violet, thân thiện tuyệt đối với môi trường và sức khỏe con người. Khi khô hạt có màu cam sáng, khi hút nước chuyển sang màu xanh đậm. Đạt tiêu chuẩn khắt khe xuất khẩu thị trường Châu Âu và Mỹ.",
+      "imageUrl": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        {
+          "property": "Chất chỉ thị",
+          "value": "Chỉ thị hữu cơ màu cam (Không Cobalt)"
+        },
+        {
+          "property": "Đổi màu",
+          "value": "Cam sáng sang Xanh lục (Dark Green)"
+        },
+        {
+          "property": "Đạt chuẩn môi trường",
+          "value": "RoHS, REACH SVHC Non-toxic, DMF-Free"
+        },
+        {
+          "property": "Độ hút ẩm",
+          "value": "≥ 30% tại RH=80%"
+        }
+      ],
+      "packaging": [
+        {
+          "size": "Bao 25kg",
+          "material": "Thùng carton lót túi nhôm phức hợp 2 lớp",
+          "packingType": "Bao chuẩn"
+        }
+      ],
+      "applications": [
+        "Ngành dược phẩm, thực phẩm dinh dưỡng xuất khẩu Âu - Mỹ",
+        "Linh kiện vi mạch bán dẫn và quang điện tử cao cấp",
+        "Thiết bị y tế và thiết bị đo lường phân tích"
+      ],
+      "advantages": [
+        "100% không độc hại, không nguy cơ ô nhiễm môi trường",
+        "Dễ dàng đáp ứng kiểm tra SGS của các khách hàng EU khó tính",
+        "Độ bền hạt cao, tái sinh sấy được ở nhiệt độ 100-120°C"
+      ],
+      "storageInstructions": "Bảo quản kín khí trong bao nhôm phức hợp ban đầu, tránh tiếp xúc không khí tự nhiên lâu.",
+      "basePrice": 55000,
+      "priceUnit": "kg",
+      "stockStatus": "in_stock",
+      "stockQuantityNote": "Hàng sẵn kho - Giao ngay trong ngày",
+      "isFeatured": false,
+      "isActive": true,
+      "createdAt": "2026-03-01T08:00:00Z",
+      "updatedAt": "2026-11-06T14:00:00Z"
+    },
+    {
+      "id": "prod-clay-01",
+      "code": "NV-CLAY-ACT",
+      "name": "Hạt Hút Ẩm Clay Tự Nhiên (Đất Sét Hoạt Tính Bentonite)",
+      "slug": "hat-hut-am-clay-bentonite-tu-nhien",
+      "categoryId": "cat-3",
+      "categoryName": "Hạt hút ẩm Clay (Đất sét hoạt tính)",
+      "shortDescription": "Hạt khoáng sét Montmorillonite thiên nhiên, đạt chuẩn quân sự Mỹ MIL-D-3464E và DIN 55473.",
+      "description": "Hạt hút ẩm Clay Nam Việt được tinh chế từ khoáng sét Bentonite/Montmorillonite tự nhiên qua quá trình hoạt hóa nhiệt và vo viên đặc biệt. Sản phẩm có khả năng hút ẩm ổn định trong dải độ ẩm trung bình, phân hủy sinh học 100%, giá thành tiết kiệm 30-40% so với Silica Gel tổng hợp.",
+      "imageUrl": "https://images.unsplash.com/photo-1590402494682-cd3fb53b1f70?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        {
+          "property": "Gốc vật liệu",
+          "value": "Bentonite Clay / Montmorillonite tự nhiên"
+        },
+        {
+          "property": "Màu sắc hạt",
+          "value": "Xám nâu / xám tro hạt tròn đều"
+        },
+        {
+          "property": "Kích cỡ hạt",
+          "value": "1.0 - 4.0 mm"
+        },
+        {
+          "property": "Độ hút ẩm theo chuẩn MIL-D-3464E",
+          "value": "Hút ≥ 16% tại RH=40%, ≥ 22% tại RH=80%"
+        },
+        {
+          "property": "Độ phân hủy",
+          "value": "100% tự phân hủy sinh học trong đất"
+        },
+        {
+          "property": "Độ bụi",
+          "value": "< 0.05% (cực sạch)"
+        }
+      ],
+      "packaging": [
+        {
+          "size": "Bao 25kg",
+          "material": "Bao Kraft lót PE 3 lớp chống thấm",
+          "packingType": "Bao nguyên kiện"
+        },
+        {
+          "size": "Túi đơn vị Unit Pack",
+          "material": "Túi vải dệt hoặc giấy Tyvek (1/6 Unit, 1/3 Unit, 1 Unit, 2 Unit)",
+          "packingType": "Thùng carton"
+        }
+      ],
+      "applications": [
+        "Xuất khẩu đồ gỗ nội thất, mây tre đan cao cấp sang thị trường Mỹ, Nhật",
+        "Đóng gói quần áo thời trang, phụ kiện may mặc thương hiệu lớn",
+        "Bảo vệ phụ tùng kim loại, linh kiện cơ khí chính xác chống rỉ sét",
+        "Sản phẩm định hướng sản xuất xanh, kinh tế tuần hoàn và bền vững"
+      ],
+      "advantages": [
+        "Nguyên liệu 100% tự nhiên không hóa chất nhân tạo",
+        "Giá thành cực kỳ kinh tế cho các nhà máy sản xuất quy mô lớn",
+        "Được các hiệp hội bảo vệ môi trường quốc tế khuyến nghị sử dụng"
+      ],
+      "storageInstructions": "Để trên pallet cao hơn mặt sàn ít nhất 15cm, bảo quản nơi thoáng mát khô ráo.",
+      "basePrice": 22000,
+      "priceUnit": "kg",
+      "stockStatus": "in_stock",
+      "stockQuantityNote": "Sẵn hàng kho 100 tấn tại kho Hải Phòng & Bình Dương",
+      "isFeatured": true,
+      "isActive": true,
+      "createdAt": "2026-03-15T08:00:00Z",
+      "updatedAt": "2026-11-04T11:20:00Z"
+    },
+    {
+      "id": "prod-ms-01",
+      "code": "NV-MS-4A",
+      "name": "Hạt Hút Ẩm Sàng Phân Tử Molecular Sieve 4A & 13X",
+      "slug": "molecular-sieve-sang-phan-tu-4a-13x",
+      "categoryId": "cat-4",
+      "categoryName": "Hạt hút ẩm Molecular Sieve (Sàng phân tử)",
+      "shortDescription": "Zeolite nhân tạo kích thước lỗ mao quản 4 Angstrom, hút ẩm sâu và tốc độ cực nhanh.",
+      "description": "Molecular Sieve (Sàng phân tử) là khoáng Zeolite kiềm alumino-silicat có cấu trúc tinh thể mạng lưới đồng đều. Sản phẩm có khả năng hút ẩm triệt để ngay cả ở điều kiện độ ẩm tương đối cực thấp (RH < 10%) và nhiệt độ cao lên đến 100°C mà các chất hút ẩm thông thường bị suy giảm.",
+      "imageUrl": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        {
+          "property": "Đường kính mao quản",
+          "value": "4Å (Loại 4A) hoặc 10Å (Loại 13X)"
+        },
+        {
+          "property": "Kích thước viên",
+          "value": "1.6 - 2.5 mm hoặc 3.0 - 5.0 mm"
+        },
+        {
+          "property": "Khả năng hút nước (RH=10%)",
+          "value": "≥ 18%"
+        },
+        {
+          "property": "Điểm sương đạt được",
+          "value": "Đến -70°C / -80°C"
+        },
+        {
+          "property": "Độ nén nghiền",
+          "value": "≥ 30 N/viên (rất cứng)"
+        }
+      ],
+      "packaging": [
+        {
+          "size": "Thùng phuy sắt 140kg / 150kg",
+          "material": "Thùng phuy thép hàn kín có vòng đai siết cao su",
+          "packingType": "Thùng phuy xuất khẩu"
+        },
+        {
+          "size": "Thùng carton 25kg",
+          "material": "Túi nhôm hút chân không bên trong",
+          "packingType": "Thùng carton"
+        }
+      ],
+      "applications": [
+        "Điền đầy thanh nhôm cữ kính hộp cách âm cách nhiệt (Insulating Glass)",
+        "Hệ thống sấy khí nén công nghiệp và máy tạo khí Oxy/Nitơ PSA",
+        "Khử nước sâu trong đường ống dầu khí, gas LPG, chất làm lạnh ga lạnh",
+        "Bảo quản linh kiện vi mạch điện tử cấp quân sự và hàng không vũ trụ"
+      ],
+      "advantages": [
+        "Hút ẩm sâu nhất trong tất cả các dòng hút ẩm thương mại",
+        "Khả năng hút ẩm bền bỉ ở nhiệt độ cao đến 90°C",
+        "Độ cứng cơ học cao, tuyệt đối không tạo bụi gây nghẽn van hệ thống"
+      ],
+      "storageInstructions": "Niêm phong kín tuyệt đối bằng thùng kim loại hoặc bao nhôm chân không. Tránh mở nắp khi chưa nạp liệu.",
+      "basePrice": 65000,
+      "priceUnit": "kg",
+      "stockStatus": "in_stock",
+      "stockQuantityNote": "Sẵn hàng kho 30 tấn",
+      "isFeatured": false,
+      "isActive": true,
+      "createdAt": "2026-04-01T08:00:00Z",
+      "updatedAt": "2026-11-02T16:00:00Z"
+    },
+    {
+      "id": "prod-cacl2-01",
+      "code": "NV-CACL2-POWDER",
+      "name": "Bột Hút Ẩm Calcium Chloride CaCl2 Đóng Túi Gel Hút Cực Mạnh",
+      "slug": "bot-hut-am-calcium-chloride-cacl2-gel",
+      "categoryId": "cat-5",
+      "categoryName": "Hạt hút ẩm Calcium Chloride (Hút ẩm mạnh)",
+      "shortDescription": "Hút ẩm CaCl2 biến tính hút nước lên đến 200 - 300% trọng lượng, biến thành chất gel không chảy nước.",
+      "description": "Chất hút ẩm Calcium Chloride công thức cải tiến kết hợp polymer tạo gel đặc biệt. Sau khi hút ẩm từ không khí, bột CaCl2 tự động chuyển hóa thành dạng gel đông đặc cố định trong túi, ngăn ngừa hoàn toàn nguy cơ rò rỉ nước làm hỏng hàng hóa trong suốt hành trình vận chuyển dài ngày trên biển.",
+      "imageUrl": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        {
+          "property": "Thành phần",
+          "value": "CaCl2 tinh khiết 94% + Chất giữ gel Polymer an toàn"
+        },
+        {
+          "property": "Độ hút ẩm tối đa",
+          "value": "≥ 250% - 300% trọng lượng riêng"
+        },
+        {
+          "property": "Thời gian tác dụng",
+          "value": "Kéo dài 60 - 90 ngày liên tục"
+        },
+        {
+          "property": "Hiện tượng sau hút ẩm",
+          "value": "Chuyển hóa hoàn toàn thành Gel đông kết"
+        },
+        {
+          "property": "Công nghệ bao bì",
+          "value": "Màng thẩm thấu 1 chiều Tyvek Dupont chống tràn 100%"
+        }
+      ],
+      "packaging": [
+        {
+          "size": "Túi 25g, 50g, 100g",
+          "material": "Màng Tyvek 1 chiều ép nhiệt siêu âm",
+          "packingType": "Thùng carton 500 túi"
+        },
+        {
+          "size": "Túi 1000g kèm móc treo",
+          "material": "Vải không dệt 2 lớp + móc nhựa cứng treo vách container",
+          "packingType": "Thùng carton 14 túi"
+        }
+      ],
+      "applications": [
+        "Chống hiện tượng \"mưa container\" (Container Rain) khi vận chuyển đường biển",
+        "Bảo quản nông sản xuất khẩu khối lượng lớn: Cà phê, tiêu, hạt điều, gạo",
+        "Đồ gỗ nội thất, thủ công mỹ nghệ, máy móc siêu trường siêu trọng trong container"
+      ],
+      "advantages": [
+        "Dung tích hút ẩm gấp 6 - 8 lần so với Silica Gel truyền thống",
+        "Tiết kiệm không gian đóng gói và giảm số lượng gói cần dùng",
+        "Túi màng thở 1 chiều ngăn nước thấm ngược ra ngoài tuyệt đối"
+      ],
+      "storageInstructions": "Bảo quản nguyên trong thùng carton có bao PE bọc kín, nhiệt độ phòng.",
+      "basePrice": 18000,
+      "priceUnit": "gói",
+      "stockStatus": "in_stock",
+      "stockQuantityNote": "Sẵn hàng kho 10.000 túi các loại",
+      "isFeatured": true,
+      "isActive": true,
+      "createdAt": "2026-04-15T08:00:00Z",
+      "updatedAt": "2026-11-07T08:45:00Z"
+    },
+    {
+      "id": "prod-pkt-01",
+      "code": "NV-PKT-SERIES",
+      "name": "Gói Hút Ẩm Đóng Túi Sẵn (1g, 2g, 5g, 10g, 20g, 50g, 100g)",
+      "slug": "goi-hut-am-dong-tui-san-du-size",
+      "categoryId": "cat-6",
+      "categoryName": "Túi hút ẩm đóng gói sẵn",
+      "shortDescription": "Túi hút ẩm định lượng sẵn theo yêu cầu từ 1g đến 500g. Màng vải không dệt Spunbond, giấy Tyvek, màng OPP.",
+      "description": "Nam Việt sở hữu hệ thống máy đóng gói tự động tốc độ cao, nhận gia công và cung cấp sẵn các quy cách gói hút ẩm từ siêu nhỏ 1g cho vỉ thuốc, gói bánh, hộp trang sức, đến gói 100g, 250g, 500g cho thùng hàng carton lớn. In ấn logo, cảnh báo \"DO NOT EAT / KHÔNG ĐƯỢC ĂN\" sắc nét bằng mực in thực phẩm an toàn.",
+      "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        {
+          "property": "Chất liệu ruột",
+          "value": "Silica Gel trắng / Clay Bentonite / Chỉ thị màu"
+        },
+        {
+          "property": "Chất liệu vỏ bao bì",
+          "value": "Vải không dệt (Non-woven), Giấy phức hợp, Màng OPP bóng, Giấy Tyvek DuPont"
+        },
+        {
+          "property": "Định lượng đóng gói",
+          "value": "1g, 2g, 3g, 5g, 10g, 20g, 30g, 50g, 100g, 200g, 500g, 1000g"
+        },
+        {
+          "property": "Công nghệ mép hàn",
+          "value": "Hàn nhiệt siêu âm 3 biên hoặc 4 biên chắc chắn, chịu lực nén 20kg"
+        },
+        {
+          "property": "Chứng nhận bao bì",
+          "value": "Đạt chuẩn tiếp xúc thực phẩm & dược phẩm"
+        }
+      ],
+      "packaging": [
+        {
+          "size": "Gói 1g - 2g",
+          "material": "Đóng 1000 gói/túi PE hút chân không",
+          "packingType": "Thùng 10.000 gói"
+        },
+        {
+          "size": "Gói 5g - 10g",
+          "material": "Đóng 500 gói/túi PE hút chân không",
+          "packingType": "Thùng 5.000 gói"
+        },
+        {
+          "size": "Gói 50g - 100g",
+          "material": "Đóng 100 gói/túi PE hút chân không",
+          "packingType": "Thùng 1.000 gói"
+        }
+      ],
+      "applications": [
+        "Gói 1g - 2g: Bánh trung thu, thực phẩm khô, bánh kẹo, chai lọ dược phẩm",
+        "Gói 5g - 10g: Hộp giày thể thao, túi da, ví da, áo khoác dệt may",
+        "Gói 20g - 50g: Hộp đàn guitar, thiết bị máy móc nhỏ, camera lens",
+        "Gói 100g - 500g: Thùng carton đóng hàng xuất khẩu linh kiện điện máy"
+      ],
+      "advantages": [
+        "Bao bì dai chắc, không bục mép khi va đập trong quá trình vận chuyển",
+        "Nhận in tên thương hiệu, logo của khách hàng lên bao bì túi hút ẩm theo đơn đặt hàng",
+        "Định lượng chuẩn xác bằng cân điện tử vi sai tự động"
+      ],
+      "storageInstructions": "Để nguyên trong bao bì hút chân không kín, chỉ bóc túi khi chuẩn bị đóng hàng vào bao bì sản phẩm.",
+      "basePrice": 250,
+      "priceUnit": "gói",
+      "stockStatus": "in_stock",
+      "stockQuantityNote": "Sẵn hàng kho tất cả các kích cỡ phổ biến. Nhận sản xuất quy cách riêng từ 5.000 gói",
+      "isFeatured": true,
+      "isActive": true,
+      "createdAt": "2026-05-01T08:00:00Z",
+      "updatedAt": "2026-11-08T10:15:00Z"
+    },
+    {
+      "id": "prod-cont-01",
+      "code": "NV-CONT-POLE",
+      "name": "Dây Treo Hút Ẩm Container Nam Việt 1000g & 2000g",
+      "slug": "day-treo-hut-am-container-1kg-2kg",
+      "categoryId": "cat-7",
+      "categoryName": "Dây treo Container & Phụ kiện hút ẩm",
+      "shortDescription": "Thanh treo chuyên dụng cho container 20ft và 40ft, khả năng hút ẩm cực đại, móc treo chắc chắn.",
+      "description": "Dây treo hút ẩm container Nam Việt được thiết kế với dải nhiều ngăn liên kết, có móc treo kim loại hoặc nhựa cường lực gắn chắc vào các rãnh lượn sóng trên vách thành container. Dây ôm sát thành vách, không chiếm diện tích xếp dỡ pallet hàng hóa.",
+      "imageUrl": "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        {
+          "property": "Trọng lượng dây",
+          "value": "1.000 gram (1kg) hoặc 2.000 gram (2kg)"
+        },
+        {
+          "property": "Thành phần ruột",
+          "value": "Calcium Chloride kết hợp chất đông gel 1 chiều"
+        },
+        {
+          "property": "Dung tích hút ẩm",
+          "value": "Đạt từ 2.000ml đến 4.500ml nước mỗi dây"
+        },
+        {
+          "property": "Định mức khuyến nghị",
+          "value": "Container 20ft dùng 4 - 6 dây; Container 40ft dùng 8 - 12 dây"
+        },
+        {
+          "property": "Móc treo",
+          "value": "Móc treo công nghiệp chịu tải > 15kg không tuột"
+        }
+      ],
+      "packaging": [
+        {
+          "size": "Dây 1000g (1kg)",
+          "material": "Vải không dệt phủ màng thở Tyvek",
+          "packingType": "Thùng 14 dây"
+        },
+        {
+          "size": "Dây 2000g (2kg)",
+          "material": "Vải không dệt phủ màng thở Tyvek",
+          "packingType": "Thùng 8 dây"
+        }
+      ],
+      "applications": [
+        "Bảo vệ container xuất khẩu đường biển đi Châu Âu, Châu Mỹ, Nhật Bản, Hàn Quốc",
+        "Xuất khẩu nông sản: Cà phê nhân, hồ tiêu, gạo ST25, hạt điều, hạt tiêu, sắn lát",
+        "Hàng dệt may, giày da, đồ gỗ nội thất cao cấp vận chuyển nhiều tuần trên biển"
+      ],
+      "advantages": [
+        "Giải quyết dứt điểm nấm mốc và rỉ sét do hiện tượng đổ mồ hôi thùng container",
+        "Thao tác treo vào vách chỉ mất 30 giây mỗi dây",
+        "An toàn tuyệt đối, không chứa DMF, thân thiện môi trường"
+      ],
+      "storageInstructions": "Bảo quản nơi khô mát, giữ nguyên trong túi ni-lông bọc ngoài cho đến khi treo vào container xuất hàng.",
+      "basePrice": 68000,
+      "priceUnit": "dây",
+      "stockStatus": "in_stock",
+      "stockQuantityNote": "Sẵn kho 5.000 dây tại cảng Cát Lái (TP.HCM) và cảng Hải Phòng",
+      "isFeatured": true,
+      "isActive": true,
+      "createdAt": "2026-05-15T08:00:00Z",
+      "updatedAt": "2026-11-09T09:00:00Z"
+    },
+    {
+      "id": "prod-hic-01",
+      "code": "NV-HIC-6S",
+      "name": "Thẻ Chỉ Thị Đo Độ Ẩm (Humidity Indicator Card - HIC) 3 Chấm & 6 Chấm",
+      "slug": "the-chi-thi-do-do-am-hic-3-6-cham",
+      "categoryId": "cat-7",
+      "categoryName": "Dây treo Container & Phụ kiện hút ẩm",
+      "shortDescription": "Thẻ giấy tẩm muối nhạy ẩm hiển thị mức độ ẩm tương đối từ 10% đến 60% RH. Đạt chuẩn JEDEC J-STD-033.",
+      "description": "Thẻ chỉ thị độ ẩm HIC là công cụ kiểm tra độ ẩm nhanh chóng, chính xác và trực quan mà không cần bóc mở hay dùng máy đo điện tử. Thẻ đổi màu từ Xanh sang Hồng (hoặc Nâu sang Xanh đối với loại không chứa Cobalt) tương ứng với các mức độ ẩm 10%, 20%, 30%, 40%, 50%, 60% RH.",
+      "imageUrl": "https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80",
+      "specs": [
+        {
+          "property": "Mức hiển thị",
+          "value": "3 chấm (10%-20%-30% hoặc 30%-40%-50%) hoặc 6 chấm (10% - 60% RH)"
+        },
+        {
+          "property": "Đổi màu",
+          "value": "Xanh sang Hồng (loại có Cobalt) hoặc Nâu sang Xanh (Cobalt-Free)"
+        },
+        {
+          "property": "Tiêu chuẩn",
+          "value": "IPC/JEDEC J-STD-033, MIL-I-8835"
+        },
+        {
+          "property": "Đóng gói",
+          "value": "Hộp kim loại kín chứa gói hút ẩm bảo vệ"
+        }
+      ],
+      "packaging": [
+        {
+          "size": "Hộp 250 thẻ",
+          "material": "Hộp thiếc tròn niêm phong kín kèm túi hút ẩm bảo quản",
+          "packingType": "Hộp thiếc"
+        },
+        {
+          "size": "Thùng 5.000 thẻ",
+          "material": "20 hộp thiếc / thùng carton",
+          "packingType": "Thùng carton"
+        }
+      ],
+      "applications": [
+        "Đóng gói túi hút chân không bảo vệ linh kiện SMD, IC bán dẫn nhạy ẩm (MSD)",
+        "Bảo quản quân trang thiết bị điện tử, quang học",
+        "Kẹp vào bao bì kiểm tra chất lượng nghiệm thu lô hàng xuất khẩu"
+      ],
+      "advantages": [
+        "Xác nhận chính xác môi trường bên trong bao bì có khô ráo hay không",
+        "Đáp ứng quy chuẩn đóng gói nghiêm ngặt của các tập đoàn điện tử toàn cầu",
+        "Thời hạn sử dụng lâu dài nếu giữ kín trong hộp bảo quản"
+      ],
+      "storageInstructions": "Luôn giữ kín trong hộp thiếc, lấy thẻ nhanh và đóng chặt nắp hộp lại ngay trong vòng 15 giây.",
+      "basePrice": 4500,
+      "priceUnit": "thẻ",
+      "stockStatus": "in_stock",
+      "stockQuantityNote": "Sẵn hàng kho 50.000 thẻ",
+      "isFeatured": false,
+      "isActive": true,
+      "createdAt": "2026-06-01T08:00:00Z",
+      "updatedAt": "2026-11-19T06:49:00.847Z"
+    }
+  ],
+  "prices": [
+    {
+      "id": "pr-sg-1",
+      "productId": "prod-sg-01",
+      "tierName": "Bán lẻ (Dưới 100kg)",
+      "minQuantity": 25,
+      "maxQuantity": 100,
+      "unit": "kg",
+      "price": 28000,
+      "formattedPrice": "28.000 đ",
+      "note": "Quy cách tối thiểu 1 bao 25kg"
+    },
+    {
+      "id": "pr-sg-2",
+      "productId": "prod-sg-01",
+      "tierName": "Bán sỉ nhà máy (100kg - 1.000kg)",
+      "minQuantity": 100,
+      "maxQuantity": 1000,
+      "unit": "kg",
+      "price": 25000,
+      "formattedPrice": "25.000 đ",
+      "note": "Chiết khấu cho doanh nghiệp sản xuất"
+    },
+    {
+      "id": "pr-sg-3",
+      "productId": "prod-sg-01",
+      "tierName": "Đơn hàng dự án / Hợp đồng năm (> 1 tấn)",
+      "minQuantity": 1000,
+      "unit": "kg",
+      "price": 22000,
+      "formattedPrice": "22.000 đ",
+      "note": "Giá đại lý cấp 1 và miễn phí vận chuyển"
+    },
+    {
+      "id": "pr-clay-1",
+      "productId": "prod-clay-01",
+      "tierName": "Bán sỉ đóng bao 25kg (> 200kg)",
+      "minQuantity": 200,
+      "unit": "kg",
+      "price": 20000,
+      "formattedPrice": "20.000 đ",
+      "note": "Đạt tiêu chuẩn xuất khẩu MIL-D-3464E"
+    },
+    {
+      "id": "pr-cont-1",
+      "productId": "prod-cont-01",
+      "tierName": "Dây 1kg (Thùng 14 dây)",
+      "minQuantity": 1,
+      "unit": "thùng",
+      "price": 68000,
+      "formattedPrice": "68.000 đ / dây",
+      "note": "Dây treo container 1kg móc treo công nghiệp"
+    }
+  ],
+  "quotations": [
+    {
+      "id": "quot-1794363824930",
+      "requestCode": "NV-202611-1004",
+      "customerName": "Trần Nam",
+      "companyName": "Khách hàng cá nhân / Doanh nghiệp",
+      "phoneNumber": "0988123456",
+      "email": "nam@test.vn",
+      "address": "Hà Nội",
+      "intendedUse": "Bảo quản đóng gói công nghiệp",
+      "technicalRequirements": "",
+      "additionalNotes": "",
+      "attachmentName": "",
+      "items": [
+        {
+          "id": "item-1794363824930-0",
+          "productId": "prod-sg-01",
+          "productCode": "NV-SGW-25K",
+          "productName": "Hạt Hút Ẩm Silica Gel Trắng Nguyên Bao 25Kg",
+          "packagingType": "Bao 25kg",
+          "quantity": 50,
+          "unit": "kg",
+          "note": ""
+        }
+      ],
+      "status": "moi_tiep_nhan",
+      "statusHistory": [
+        {
+          "status": "moi_tiep_nhan",
+          "changedAt": "2026-11-11T02:23:44.930Z",
+          "note": "Khách hàng gửi yêu cầu trực tuyến trên hệ thống Nam Việt Desiccant"
+        }
+      ],
+      "createdAt": "2026-11-11T02:23:44.930Z",
+      "updatedAt": "2026-11-11T02:23:44.930Z"
+    },
+    {
+      "id": "quot-1001",
+      "requestCode": "NV-202611-1001",
+      "customerName": "Nguyễn Văn Minh",
+      "companyName": "Công ty Cổ phần May Xuất Khẩu Sông Hồng",
+      "phoneNumber": "0912345678",
+      "email": "minh.nguyen@songhonggarment.vn",
+      "address": "Khu công nghiệp Mỹ Trung, TP. Nam Định",
+      "intendedUse": "Đóng gói quần áo may mặc xuất khẩu sang thị trường Mỹ & EU",
+      "technicalRequirements": "Yêu cầu không chứa Dimethyl Fumarate (DMF-Free), đạt chứng nhận RoHS 2.0 và Oeko-Tex.",
+      "additionalNotes": "Cần giao mẫu thử trước 50 gói để phòng QA kiểm nghiệm độ hút ẩm.",
+      "status": "da_gui_bao_gia",
+      "items": [
+        {
+          "id": "item-1",
+          "productId": "prod-pkt-01",
+          "productCode": "NV-PKT-SERIES",
+          "productName": "Gói Hút Ẩm Đóng Túi Sẵn (Gói 2g & 5g Spunbond)",
+          "packagingType": "Túi 2g vải không dệt Spunbond",
+          "quantity": 100000,
+          "unit": "gói",
+          "note": "Chia 2 đợt giao hàng trong tháng"
+        },
+        {
+          "id": "item-2",
+          "productId": "prod-sg-01",
+          "productCode": "NV-SGW-25K",
+          "productName": "Hạt Hút Ẩm Silica Gel Trắng Nguyên Bao 25Kg",
+          "packagingType": "Bao 25kg nguyên đai",
+          "quantity": 2,
+          "unit": "tấn",
+          "note": "Giao kèm pallet quấn màng co"
+        }
+      ],
+      "internalNotes": "Đã gọi điện tư vấn kỹ thuật ngày 08/11. Khách hài lòng về thông số kỹ thuật, đã gửi bảng báo giá chi tiết qua email.",
+      "quotedTotalAmount": 78500000,
+      "assignedStaff": "Trần Thị Thu Thảo - Trưởng phòng Kinh doanh",
+      "createdAt": "2026-11-08T09:15:00Z",
+      "updatedAt": "2026-11-08T15:30:00Z",
+      "statusHistory": [
+        {
+          "status": "moi_tiep_nhan",
+          "changedAt": "2026-11-08T09:15:00Z",
+          "note": "Khách hàng gửi yêu cầu qua website"
+        },
+        {
+          "status": "dang_xu_ly",
+          "changedAt": "2026-11-08T10:00:00Z",
+          "note": "Chuyển giao cho phòng kinh doanh báo giá"
+        },
+        {
+          "status": "da_lien_he",
+          "changedAt": "2026-11-08T11:20:00Z",
+          "note": "Đã liên hệ trưởng phòng vật tư xác nhận quy cách"
+        },
+        {
+          "status": "da_gui_bao_gia",
+          "changedAt": "2026-11-08T15:30:00Z",
+          "note": "Đã gửi file báo giá có dấu mộc công ty"
+        }
+      ]
+    },
+    {
+      "id": "quot-1002",
+      "requestCode": "NV-202611-1002",
+      "customerName": "Hoàng Quốc Tuấn",
+      "companyName": "TNHH Tiếp Vận & Logistics Toàn Cầu (TransLog)",
+      "phoneNumber": "0987654321",
+      "email": "tuan.hoang@translog.com.vn",
+      "address": "Cảng Tân Cảng Cát Lái, P. Cát Lái, TP. Thủ Đức, TP. Hồ Chí Minh",
+      "intendedUse": "Chống ẩm container 40 feet chở cà phê và hạt điều xuất khẩu đi Rotterdam Hà Lan",
+      "technicalRequirements": "Cần hút ẩm công suất cao, không bị nhỏ giọt nước khi container chịu sốc nhiệt xích đạo.",
+      "additionalNotes": "Cần hợp đồng cung cấp ổn định hàng tháng khoảng 1.500 dây.",
+      "status": "moi_tiep_nhan",
+      "items": [
+        {
+          "id": "item-3",
+          "productId": "prod-cont-01",
+          "productCode": "NV-CONT-POLE",
+          "productName": "Dây Treo Hút Ẩm Container Nam Việt 1000g & 2000g",
+          "packagingType": "Dây 1000g dạng treo có móc",
+          "quantity": 500,
+          "unit": "dây",
+          "note": "Cần gấp trong 3 ngày tới cảng"
+        }
+      ],
+      "internalNotes": "Khách hàng mới tiếp nhận từ form web, cần gọi lại tư vấn trước 10h sáng.",
+      "createdAt": "2026-11-10T08:30:00Z",
+      "updatedAt": "2026-11-10T08:30:00Z",
+      "statusHistory": [
+        {
+          "status": "moi_tiep_nhan",
+          "changedAt": "2026-11-10T08:30:00Z",
+          "note": "Hệ thống tiếp nhận tự động"
+        }
+      ]
+    },
+    {
+      "id": "quot-1003",
+      "requestCode": "NV-202611-1003",
+      "customerName": "Phạm Hải Đăng",
+      "companyName": "Công ty TNHH Linh Kiện Điện Tử VinaCore",
+      "phoneNumber": "0903112233",
+      "email": "haidang.purchasing@vinacore.com",
+      "address": "Lô C5, KCN Quế Võ 1, Tỉnh Bắc Ninh",
+      "intendedUse": "Bảo quản vi mạch bán dẫn và bo mạch điện tử PCBA",
+      "technicalRequirements": "Đạt chuẩn IPC/JEDEC J-STD-033, kèm thẻ chỉ thị độ ẩm HIC 6 chấm kiểm định.",
+      "additionalNotes": "Yêu cầu túi đựng làm bằng màng Tyvek siêu sạch không sinh tĩnh điện ESD.",
+      "status": "dang_xu_ly",
+      "items": [
+        {
+          "id": "item-4",
+          "productId": "prod-clay-01",
+          "productCode": "NV-CLAY-ACT",
+          "productName": "Hạt Hút Ẩm Clay Tự Nhiên (Đất Sét Hoạt Tính Bentonite)",
+          "packagingType": "Gói 1/2 Unit vải Tyvek chống tĩnh điện",
+          "quantity": 50000,
+          "unit": "gói"
+        },
+        {
+          "id": "item-5",
+          "productId": "prod-hic-01",
+          "productCode": "NV-HIC-6S",
+          "productName": "Thẻ Chỉ Thị Đo Độ Ẩm HIC 6 Chấm",
+          "packagingType": "Hộp thiếc 250 thẻ",
+          "quantity": 40,
+          "unit": "thùng"
+        }
+      ],
+      "internalNotes": "Phòng kỹ thuật đang kiểm tra khả năng đóng gói theo tiêu chuẩn phòng sạch Class 10.000.",
+      "createdAt": "2026-11-09T14:20:00Z",
+      "updatedAt": "2026-11-09T16:00:00Z",
+      "statusHistory": [
+        {
+          "status": "moi_tiep_nhan",
+          "changedAt": "2026-11-09T14:20:00Z",
+          "note": "Khách gửi yêu cầu"
+        },
+        {
+          "status": "dang_xu_ly",
+          "changedAt": "2026-11-09T16:00:00Z",
+          "note": "Phòng kỹ thuật thẩm định tiêu chuẩn ESD"
+        }
+      ]
+    }
+  ],
+  "company": {
+    "companyName": "CÔNG TY TNHH VẬN TẢI & THƯƠNG MẠI NAM VIỆT",
+    "brandName": "NAM VIỆT",
+    "taxCode": "3604070887",
+    "headquarters": "Bãi xe Nam Việt, gầm cầu Thanh Trì, Lĩnh Nam, TP. Hà Nội",
+    "factoryAddress": "Kho TP.HCM: Số 8, trục chính Đông Tây, phường Đông Hòa, TP. Hồ Chí Minh | Kho Hà Nội: Bãi xe Nam Việt, gầm cầu Thanh Trì, Lĩnh Nam, TP. Hà Nội",
+    "hotline": "0963.181.111",
+    "businessPhone": "0963181111",
+    "salesEmail": "NamViet.NguoiVanChuyen.2026@gmail.com",
+    "technicalEmail": "NamViet.NguoiVanChuyen.2026@gmail.com",
+    "businessHours": "Thứ 2 - Chủ Nhật: 08:00 - 17:00 (Hỗ trợ Hotline 24/7)",
+    "website": "https://namvietdesiccant.vn",
+    "zaloPhone": "0963181111",
+    "zaloUrl": "https://zalo.me/0963181111",
+    "messengerUrl": "https://m.me/namvietdesiccant",
+    "facebookUrl": "https://facebook.com/namvietdesiccant",
+    "googleMapsEmbed": "https://maps.google.com/maps?q=B%C3%A3i+xe+Nam+Vi%E1%BB%87t+g%E1%BA%A7m+c%E1%BA%A7u+Thanh+Tr%C3%AC+L%C4%A9nh+Nam+H%C3%A0+N%E1%BB%99i&t=&z=14&ie=UTF8&iwloc=&output=embed",
+    "introTitle": "Giải Pháp Hút Ẩm Và Bảo Quản Hàng Hóa Cho Doanh Nghiệp Việt",
+    "introText": "Được thành lập từ năm 2025, Nam Việt chuyên sâu trong nghiên cứu, nhập khẩu, sản xuất và gia công các dòng vật liệu hút ẩm công nghiệp chất lượng cao. Với năng lực cung ứng hàng trăm tấn mỗi tháng cùng hệ thống kho vận hai miền Nam - Bắc, chúng tôi sẵn sàng đồng hành cùng các nhà máy và doanh nghiệp xuất khẩu trên khắp Việt Nam.",
+    "vision": "Trở thành doanh nghiệp sản xuất và phân phối giải pháp kiểm soát độ ẩm công nghiệp uy tín tại Việt Nam, đáp ứng tiêu chuẩn chất lượng của đối tác trong nước và xuất khẩu.",
+    "mission": "Bảo vệ giá trị trọn vẹn của hàng hóa Việt Nam trong mọi điều kiện thời tiết khắc nghiệt khi lưu kho và vận chuyển đi khắp thế giới.",
+    "coreValues": [
+      {
+        "title": "Chất Lượng Đảm Bảo",
+        "desc": "Kiểm nghiệm nghiêm ngặt từng lô hàng, độ ẩm chuẩn xác, hồ sơ CO/CQ minh bạch."
+      },
+      {
+        "title": "Tận Tâm Đồng Hành",
+        "desc": "Tư vấn kỹ thuật chuyên sâu, giải pháp phù hợp riêng biệt cho từng ngành nghề đặc thù."
+      },
+      {
+        "title": "Giao Hàng Nhanh Chóng",
+        "desc": "Mạng lưới kho vận hai miền Nam - Bắc, giao hàng trong vòng 24 - 48h tới các KCN và tỉnh thành."
+      },
+      {
+        "title": "Trách Nhiệm Môi Trường",
+        "desc": "Ưu tiên phát triển các dòng sản phẩm phân hủy sinh học, an toàn, đạt chuẩn kinh tế tuần hoàn."
+      }
+    ],
+    "qualityCommitment": [
+      "100% sản phẩm đạt chứng nhận an toàn quốc tế RoHS 2.0, REACH SVHC, Không chứa độc tố Dimethyl Fumarate (DMF-Free)",
+      "Được kiểm nghiệm định kỳ độc lập bởi các tổ chức kiểm định quốc tế uy tín (SGS, Intertek, Quatest 1, Quatest 3)",
+      "Quy trình quản lý chất lượng theo tiêu chuẩn quốc tế ISO 9001:2015",
+      "Chính sách hoàn tiền 100% hoặc đổi mới ngay lập tức nếu phát hiện sản phẩm không đạt tỷ lệ hút ẩm cam kết",
+      "Nguồn nguyên liệu hạt tinh khiết, tỷ lệ vỡ vụn cực thấp, bao bì ép nhiệt siêu âm không bục rách trong vận chuyển"
+    ],
+    "factoryCapacity": "Sản lượng cung ứng đạt hàng trăm tấn/tháng với hệ thống dây chuyền đóng gói túi hút ẩm tự động đa năng",
+    "experienceYearsNote": "Thành lập năm 2025 với đội ngũ kỹ sư chuyên sâu, phục vụ các doanh nghiệp may mặc, da giày, nông sản và linh kiện điện tử",
+    "advantages": [
+      {
+        "id": "adv-1",
+        "title": "Sản phẩm đa dạng đáp ứng mọi nhu cầu",
+        "desc": "Đầy đủ mọi chủng loại từ Silica Gel, Clay Bentonite, Molecular Sieve đến Calcium Chloride và dây treo container.",
+        "icon": "Layers"
+      },
+      {
+        "id": "adv-2",
+        "title": "Quy cách đóng gói linh hoạt",
+        "desc": "Nhận đóng gói túi hút ẩm theo yêu cầu từ 0.5g đến 2000g, in logo và cảnh báo thương hiệu riêng của khách hàng.",
+        "icon": "Sliders"
+      },
+      {
+        "id": "adv-3",
+        "title": "Chính sách giá trực tiếp từ nhà máy",
+        "desc": "Giá gốc cạnh tranh trực tiếp, không qua trung gian, chiết khấu lũy tiến đặc biệt hấp dẫn cho hợp đồng sản xuất lớn.",
+        "icon": "Tag"
+      },
+      {
+        "id": "adv-4",
+        "title": "Tư vấn kỹ thuật chuyên sâu miễn phí",
+        "desc": "Đội ngũ kỹ sư hóa học hỗ trợ khảo sát trực tiếp, đo đạc độ ẩm và tính toán định mức hút ẩm tối ưu cho từng loại hàng.",
+        "icon": "ShieldCheck"
+      },
+      {
+        "id": "adv-5",
+        "title": "Giao hàng nhanh toàn quốc trong 24 - 48h",
+        "desc": "Sẵn hàng số lượng lớn tại tổng kho Hà Nội và TP.HCM, điều phối xe giao hàng tận nơi nhanh chóng, đúng hẹn.",
+        "icon": "Truck"
+      },
+      {
+        "id": "adv-6",
+        "title": "Đầy đủ chứng từ CO/CQ xuất khẩu",
+        "desc": "Cung cấp trọn bộ hồ sơ chứng chỉ chất lượng CO, CQ, MSDS, Test Report SGS, hỗ trợ hoàn hảo cho doanh nghiệp làm thủ tục hải quan.",
+        "icon": "FileCheck"
+      }
+    ],
+    "logoUrl": "/assets/aistudio/Logo_7b0835a1.png",
+    "bankName": "Techcombank (Ngân hàng TMCP Kỹ Thương Việt Nam)",
+    "bankCode": "TCB",
+    "bankBin": "970407",
+    "bankAccountNo": "190368889999",
+    "bankAccountName": "CTY TNHH VT & TM NAM VIET"
+  },
+  "testimonials": [
+    {
+      "id": "test-1",
+      "customerName": "Ông Trần Đình Trọng",
+      "companyName": "Công ty Cổ phần May Xuất Khẩu Hà Phong",
+      "position": "Trưởng phòng Quản lý Chất lượng (QA)",
+      "industry": "Dệt may & Thời trang xuất khẩu",
+      "feedback": "Chúng tôi xuất khẩu hàng trăm container áo khoác sang thị trường Mỹ mỗi mùa đông. Trước đây rất lo lắng về vấn đề ẩm mốc trên đường biển, từ khi chuyển sang dùng túi hút ẩm Silica Gel và dây treo container Nam Việt, tỷ lệ khiếu nại độ ẩm giảm về 0%. Đầy đủ chứng chỉ RoHS, REACH nên khách hàng bên Mỹ rất yên tâm.",
+      "rating": 5,
+      "isDisplayed": true,
+      "createdAt": "2026-09-10T10:00:00Z"
+    },
+    {
+      "id": "test-2",
+      "customerName": "Bà Lê Thúy Hằng",
+      "companyName": "Công ty TNHH Sản Xuất Giày Gia Định",
+      "position": "Giám đốc Thu mua & Cung ứng",
+      "industry": "Da giày xuất khẩu",
+      "feedback": "Nam Việt giao hàng cực kỳ nhanh và đúng tiến độ cam kết. Túi vải không dệt được dập siêu âm chắc chắn, không bị bục mép làm rơi hạt ra giày da. Giá thành khi mua số lượng lớn theo hợp đồng quý rất cạnh tranh so với các đơn vị khác.",
+      "rating": 5,
+      "isDisplayed": true,
+      "createdAt": "2026-10-05T14:30:00Z"
+    },
+    {
+      "id": "test-3",
+      "customerName": "Kỹ sư Vũ Thành Nam",
+      "companyName": "Tập đoàn Điện tử V-Tech Bắc Ninh",
+      "position": "Trưởng phòng Kỹ thuật Vật tư",
+      "industry": "Điện tử viễn thông & Bán dẫn",
+      "feedback": "Phòng sạch của chúng tôi yêu cầu hạt hút ẩm Clay Bentonite và thẻ chỉ thị độ ẩm HIC đạt tiêu chuẩn khắt khe JEDEC. Nam Việt cung cấp đầy đủ bảng test của SGS theo từng lô hàng, độ ẩm ban đầu kiểm tra luôn dưới 1.5%. Dịch vụ tư vấn rất có tâm.",
+      "rating": 5,
+      "isDisplayed": true,
+      "createdAt": "2026-10-22T08:15:00Z"
+    }
+  ],
+  "contactMessages": [
+    {
+      "id": "msg-1",
+      "fullName": "Lê Văn Cường",
+      "companyName": "Hợp tác xã Nông sản An Phú",
+      "phone": "0977889900",
+      "email": "cuong.nongsan@anphu.vn",
+      "subject": "Tư vấn túi hút ẩm bảo quản hạt điều sấy",
+      "message": "Chào Nam Việt, bên mình đang chuẩn bị xuất khẩu lô 5 container hạt điều sang Trung Quốc, muốn xin tư vấn quy cách gói hút ẩm và dây treo phù hợp nhất.",
+      "status": "read",
+      "createdAt": "2026-11-07T11:00:00Z"
+    }
+  ],
+  "adminUsers": [
+    {
+      "id": "admin-1",
+      "email": "admin@namviet.vn",
+      "fullName": "Quản Trị Viên Nam Việt",
+      "role": "super_admin",
+      "passwordHash": "4038de4dbdcb64fa686b45090820f93294db26c8515256fa1ab13946bae6f3410881fcd40a54a376a33d78086d9d57a47f4a0c2aef645a5281f18359490aeea9",
+      "salt": "namviet_secure_salt_2026",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "lastLogin": "2026-11-19T06:38:49.657Z"
+    }
+  ],
+  "quoteCounter": 1009,
+  "orderCounter": 1008,
+  "orders": [
+    {
+      "id": "ord-1794369769425",
+      "orderCode": "NV-DH-202611-1003",
+      "customerName": "Trần Quốc Bảo",
+      "phoneNumber": "0918776655",
+      "email": "",
+      "companyName": "",
+      "taxCode": "",
+      "address": "Khu Công Nghiệp Sóng Thần 2, Dĩ An, Bình Dương",
+      "notes": "",
+      "paymentMethod": "cod",
+      "isPaid": true,
+      "status": "dang_giao_hang",
+      "items": [
+        {
+          "id": "item-ord-1794369769425-0",
+          "productId": "prod-sg-01",
+          "productCode": "NV-SGW-25K",
+          "productName": "Silica Gel 25kg",
+          "imageUrl": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80",
+          "packagingType": "Bao 25kg",
+          "price": 700000,
+          "quantity": 2,
+          "unit": "bao",
+          "lineTotal": 1400000
+        }
+      ],
+      "subtotal": 1400000,
+      "shippingFee": 0,
+      "discount": 0,
+      "totalAmount": 1400000,
+      "statusHistory": [
+        {
+          "status": "cho_xac_nhan",
+          "changedAt": "2026-11-11T04:02:49.425Z",
+          "note": "Đơn hàng mới được tạo từ trang web Nam Việt"
+        },
+        {
+          "status": "dang_giao_hang",
+          "changedAt": "2026-11-19T06:49:58.715Z",
+          "note": "Cập nhật trạng thái thành dang_giao_hang"
+        }
+      ],
+      "internalNotes": "",
+      "createdAt": "2026-11-11T04:02:49.425Z",
+      "updatedAt": "2026-11-19T06:50:02.561Z",
+      "paymentStatus": "da_thanh_toan",
+      "paidAt": "2026-11-19T06:49:59.527Z"
+    },
+    {
+      "id": "ord-1001",
+      "orderCode": "NV-DH-202611-1001",
+      "customerName": "Võ Minh Khang",
+      "phoneNumber": "0908123456",
+      "email": "khang.vo@gmail.com",
+      "companyName": "",
+      "address": "128/15 Đường Lê Văn Việt, Phường Tăng Nhơn Phú B, TP. Thủ Đức, TP. Hồ Chí Minh",
+      "notes": "Giao giờ hành chính, gọi điện trước khi giao hàng",
+      "paymentMethod": "cod",
+      "isPaid": false,
+      "status": "dang_giao_hang",
+      "items": [
+        {
+          "id": "item-ord-1",
+          "productId": "prod-sg-01",
+          "productCode": "NV-SGW-25K",
+          "productName": "Hạt Hút Ẩm Silica Gel Trắng Nguyên Bao 25Kg",
+          "imageUrl": "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80",
+          "packagingType": "Bao 25kg nguyên kiện",
+          "price": 700000,
+          "quantity": 1,
+          "unit": "bao",
+          "lineTotal": 700000
+        },
+        {
+          "id": "item-ord-2",
+          "productId": "prod-pkt-01",
+          "productCode": "NV-PKT-SERIES",
+          "productName": "Gói Hút Ẩm Đóng Túi Sẵn (Gói 5g Vải Không Dệt)",
+          "imageUrl": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80",
+          "packagingType": "Gói 5g vải không dệt Spunbond",
+          "price": 250,
+          "quantity": 200,
+          "unit": "gói",
+          "lineTotal": 50000
+        }
+      ],
+      "subtotal": 750000,
+      "shippingFee": 30000,
+      "discount": 0,
+      "totalAmount": 780000,
+      "internalNotes": "Đơn hàng COD giao qua bưu cục Viettel Post Thủ Đức.",
+      "createdAt": "2026-11-09T08:30:00Z",
+      "updatedAt": "2026-11-09T14:15:00Z",
+      "statusHistory": [
+        {
+          "status": "cho_xac_nhan",
+          "changedAt": "2026-11-09T08:30:00Z",
+          "note": "Khách hàng đặt mua trực tiếp trên website"
+        },
+        {
+          "status": "da_xac_nhan",
+          "changedAt": "2026-11-09T09:00:00Z",
+          "note": "Nhân viên kinh doanh gọi xác nhận địa chỉ"
+        },
+        {
+          "status": "dang_giao_hang",
+          "changedAt": "2026-11-09T14:15:00Z",
+          "note": "Đã xuất kho Nam Việt Thủ Đức, đang giao hàng"
+        }
+      ]
+    },
+    {
+      "id": "ord-1002",
+      "orderCode": "NV-DH-202611-1002",
+      "customerName": "Nguyễn Bích Thủy",
+      "phoneNumber": "0983222333",
+      "email": "thuy.anan@gmail.com",
+      "companyName": "Xưởng Thời Trang Xuất Khẩu An An",
+      "taxCode": "0318992211",
+      "address": "Số 45 Ngõ 198 Xã Đàn, Phường Phương Liên, Quận Đống Đa, Hà Nội",
+      "notes": "Xuất hóa đơn VAT cho công ty, gửi qua email",
+      "paymentMethod": "bank_transfer",
+      "isPaid": true,
+      "status": "da_xac_nhan",
+      "items": [
+        {
+          "id": "item-ord-3",
+          "productId": "prod-cont-01",
+          "productCode": "NV-CONT-POLE",
+          "productName": "Dây Treo Hút Ẩm Container Nam Việt 1000g",
+          "imageUrl": "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80",
+          "packagingType": "Dây 1000g dạng treo có móc",
+          "price": 68000,
+          "quantity": 14,
+          "unit": "dây",
+          "lineTotal": 952000
+        }
+      ],
+      "subtotal": 952000,
+      "shippingFee": 0,
+      "discount": 0,
+      "totalAmount": 952000,
+      "internalNotes": "Khách đã chuyển khoản Techcombank thành công lúc 10h15.",
+      "createdAt": "2026-11-10T10:10:00Z",
+      "updatedAt": "2026-11-10T10:20:00Z",
+      "statusHistory": [
+        {
+          "status": "cho_xac_nhan",
+          "changedAt": "2026-11-10T10:10:00Z",
+          "note": "Khách hàng đặt mua và chọn chuyển khoản"
+        },
+        {
+          "status": "da_xac_nhan",
+          "changedAt": "2026-11-10T10:20:00Z",
+          "note": "Kế toán xác nhận nhận tiền chuyển khoản"
+        }
+      ]
+    }
+  ],
+  "customerUsers": [
+    {
+      "id": "cust-1",
+      "fullName": "Trần Văn An",
+      "phoneNumber": "0908123456",
+      "email": "khachhang@namviet.vn",
+      "companyName": "Công ty TNHH Bao Bì An Phát",
+      "taxCode": "0318991122",
+      "address": "Số 15 Đường D1, KCN Tân Bình, TP. Hồ Chí Minh",
+      "passwordHash": "28e9c178d80d9188f1836a7d0dcae1fc53c24ec6798aecdde993d297a0d70ec28b5c44658a1bad7cf3703ae2879bf04ba8e8d596d0dffdb10379deaf1e0a4876",
+      "salt": "namviet_customer_salt_2026",
+      "createdAt": "2026-01-10T08:00:00Z",
+      "lastLogin": "2026-11-19T06:32:53.747Z"
+    }
+  ],
+  "salesStaff": [
+    {
+      "id": "staff-1",
+      "fullName": "Nguyễn Thị Thanh Xuân",
+      "roleTitle": "Chuyên viên Báo giá & Tư vấn",
+      "phoneNumber": "0967895033",
+      "zaloUrl": "https://zalo.me/0967895033",
+      "email": "thanhxuan@namvietdesiccant.vn",
+      "region": "Kho TP.HCM & Miền Nam",
+      "isActive": true,
+      "isDefault": true,
+      "passwordHash": "6c513d27a8bd9dc805bf3dfe3a493dab56f9188b25f9735ac3c7b8c09a8f75364d5487d036027bf2b01e01effc1d805b6ac8ccde8075a64ac674eec688e44120",
+      "salt": "namviet_staff_salt_2026"
+    },
+    {
+      "id": "staff-2",
+      "fullName": "Đặng Thị Ngọc Dương",
+      "roleTitle": "Chuyên viên Báo giá Doanh nghiệp",
+      "phoneNumber": "0933385857",
+      "zaloUrl": "https://zalo.me/0933385857",
+      "email": "ngocduong@namvietdesiccant.vn",
+      "region": "Kho TP.HCM & KCN Miền Đông",
+      "isActive": true,
+      "isDefault": false,
+      "passwordHash": "6c513d27a8bd9dc805bf3dfe3a493dab56f9188b25f9735ac3c7b8c09a8f75364d5487d036027bf2b01e01effc1d805b6ac8ccde8075a64ac674eec688e44120",
+      "salt": "namviet_staff_salt_2026"
+    },
+    {
+      "id": "staff-3",
+      "fullName": "Cao Thành Bách Thiên",
+      "roleTitle": "Chuyên viên Báo giá & Kỹ thuật",
+      "phoneNumber": "0387045640",
+      "zaloUrl": "https://zalo.me/0387045640",
+      "email": "bachthien@namvietdesiccant.vn",
+      "region": "Kho Hà Nội & Miền Bắc",
+      "isActive": true,
+      "isDefault": false,
+      "passwordHash": "6c513d27a8bd9dc805bf3dfe3a493dab56f9188b25f9735ac3c7b8c09a8f75364d5487d036027bf2b01e01effc1d805b6ac8ccde8075a64ac674eec688e44120",
+      "salt": "namviet_staff_salt_2026"
+    },
+    {
+      "id": "staff-4",
+      "fullName": "Đặng Thị Mỹ Tiên",
+      "roleTitle": "Chuyên viên Báo giá & Xuất nhập khẩu",
+      "phoneNumber": "0372947873",
+      "zaloUrl": "https://zalo.me/0372947873",
+      "email": "mytien@namvietdesiccant.vn",
+      "region": "Toàn quốc & Đơn hàng Gấp",
+      "isActive": true,
+      "isDefault": false,
+      "passwordHash": "6c513d27a8bd9dc805bf3dfe3a493dab56f9188b25f9735ac3c7b8c09a8f75364d5487d036027bf2b01e01effc1d805b6ac8ccde8075a64ac674eec688e44120",
+      "salt": "namviet_staff_salt_2026"
+    }
+  ],
+  "notifications": [
+    {
+      "recipientType": "customer",
+      "recipientPhone": "0918776655",
+      "recipientEmail": "",
+      "title": "Cập nhật đơn hàng NV-DH-202611-1003: Đang giao hàng",
+      "message": "Đơn hàng NV-DH-202611-1003 của quý khách đã chuyển sang trạng thái \"Đang giao hàng\".",
+      "type": "order_status",
+      "relatedId": "ord-1794369769425",
+      "relatedCode": "NV-DH-202611-1003",
+      "channelStatus": {
+        "inApp": true,
+        "email": "logged",
+        "phoneDispatch": "logged"
+      },
+      "id": "notif-1795070998717-6nrw",
+      "isRead": false,
+      "createdAt": "2026-11-19T06:49:58.717Z"
+    },
+    {
+      "recipientType": "customer",
+      "recipientId": "cust-1",
+      "recipientPhone": "0908123456",
+      "recipientEmail": "khachhang@namviet.vn",
+      "title": "Thanh toán đơn hàng NV-DH-202611-1007 thành công",
+      "message": "Hệ thống đã ghi nhận xác nhận chuyển khoản 1.200.000 đ. Kho vận Nam Việt đang chuẩn bị giao hàng cho quý khách.",
+      "type": "order_paid",
+      "relatedId": "ord-1795055188280-b9eb",
+      "relatedCode": "NV-DH-202611-1007",
+      "channelStatus": {
+        "inApp": true,
+        "email": "logged",
+        "phoneDispatch": "logged"
+      },
+      "id": "notif-1795055188372-mgc9",
+      "isRead": false,
+      "createdAt": "2026-11-19T02:26:28.372Z"
+    },
+    {
+      "recipientType": "customer",
+      "recipientId": "cust-1",
+      "recipientPhone": "0908123456",
+      "recipientEmail": "khachhang@namviet.vn",
+      "title": "Cập nhật đơn hàng NV-DH-202611-1006: Đang giao hàng",
+      "message": "Xuất kho test",
+      "type": "order_status",
+      "relatedId": "ord-1795055188253-7089",
+      "relatedCode": "NV-DH-202611-1006",
+      "channelStatus": {
+        "inApp": true,
+        "email": "logged",
+        "phoneDispatch": "logged"
+      },
+      "id": "notif-1795055188276-bgkw",
+      "isRead": false,
+      "createdAt": "2026-11-19T02:26:28.276Z"
+    },
+    {
+      "recipientType": "customer",
+      "recipientId": "cust-1",
+      "recipientPhone": "0909998888",
+      "recipientEmail": "khachhang@namviet.vn",
+      "title": "Thanh toán đơn hàng NV-DH-202611-1005 thành công",
+      "message": "Hệ thống đã ghi nhận xác nhận chuyển khoản 43.500 đ. Kho vận Nam Việt đang chuẩn bị giao hàng cho quý khách.",
+      "type": "order_paid",
+      "relatedId": "ord-1795053752893",
+      "relatedCode": "NV-DH-202611-1005",
+      "channelStatus": {
+        "inApp": true,
+        "email": "logged",
+        "phoneDispatch": "logged"
+      },
+      "id": "notif-1795053752960-ws3k",
+      "isRead": false,
+      "createdAt": "2026-11-19T02:02:32.960Z"
+    }
+  ]
+}

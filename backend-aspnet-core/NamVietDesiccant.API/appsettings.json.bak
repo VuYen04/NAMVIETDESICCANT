@@ -1,0 +1,12 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+  "NamVietDesiccantConnection": "Server=172.19.32.1,1433;Database=NamVietDesiccantDB;User Id=namviet_api;Password=123456?A;Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=True"
+}
+}
