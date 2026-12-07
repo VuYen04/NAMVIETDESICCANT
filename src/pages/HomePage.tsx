@@ -156,7 +156,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     } catch (err: any) {
       setSubmitResult({
         success: false,
-        message: err.message || 'Lỗi kết nối máy chủ.',
+        message: err?.message || 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau.',
       });
     } finally {
       setFormSubmitting(false);

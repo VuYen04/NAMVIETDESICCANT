@@ -203,7 +203,7 @@ export const StaffPortalPage: React.FC<StaffPortalPageProps> = ({ onNavigate }) 
         setNewPass('');
       }
     } catch (e: any) {
-      setPassStatus({ success: false, text: e.message || 'Lỗi đổi mật khẩu' });
+      setPassStatus({ success: false, text: e?.message || 'Không thể đổi mật khẩu. Vui lòng thử lại sau.' });
     } finally {
       setSavingPass(false);
     }

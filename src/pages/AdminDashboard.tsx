@@ -164,7 +164,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       }
     } catch (e: any) {
       console.error('Error loading admin data:', e);
-      showToast('error', 'Không thể tải đầy đủ dữ liệu quản trị: ' + (e?.message || 'Lỗi kết nối'));
+      showToast('error', 'Không thể tải đầy đủ dữ liệu quản trị: ' + (e?.message || 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau.'));
     } finally {
       setRefreshLoading(false);
     }

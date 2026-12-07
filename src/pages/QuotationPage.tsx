@@ -175,7 +175,7 @@ export const QuotationPage: React.FC<QuotationPageProps> = ({ products, onNaviga
         setErrors({ submit: res.message || 'Lỗi khi gửi yêu cầu báo giá.' });
       }
     } catch (err: any) {
-      setErrors({ submit: err.message || 'Lỗi kết nối máy chủ.' });
+      setErrors({ submit: err?.message || 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau.' });
     } finally {
       setIsSubmitting(false);
     }

@@ -163,7 +163,7 @@ export const CustomerAccountPage: React.FC<CustomerAccountPageProps> = ({ onNavi
         setLookupQuotes(list);
       }
     } catch (err: any) {
-      setLookupError(err.message || 'Lỗi tra cứu dữ liệu.');
+      setLookupError(err?.message || 'Không thể tra cứu dữ liệu lúc này. Vui lòng thử lại sau.');
     }
   };
 

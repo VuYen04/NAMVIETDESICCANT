@@ -65,7 +65,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
       return { success: false, message: res.message || 'Đăng nhập không thành công' };
     } catch (e: any) {
-      return { success: false, message: e.message || 'Lỗi kết nối máy chủ' };
+      return { success: false, message: e?.message || 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau.' };
     }
   };
 

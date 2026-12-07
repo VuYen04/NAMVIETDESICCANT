@@ -188,7 +188,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigate }) => {
         }
       }
     } catch (err: any) {
-      setError(err.message || 'Lỗi hệ thống khi gửi đơn hàng. Vui lòng liên hệ hotline 0963.181.111 để được hỗ trợ.');
+      setError(err?.message || 'Không thể gửi đơn hàng lúc này. Vui lòng thử lại hoặc liên hệ hotline 0963.181.111.');
     } finally {
       setLoading(false);
     }
@@ -220,7 +220,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigate }) => {
         setError(res.message || 'Không thể xác nhận thanh toán. Vui lòng thử lại.');
       }
     } catch (err: any) {
-      setError(err.message || 'Lỗi xác nhận thanh toán.');
+      setError(err?.message || 'Không thể xác nhận thanh toán lúc này. Vui lòng thử lại sau.');
     } finally {
       setConfirmingPayment(false);
     }

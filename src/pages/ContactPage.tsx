@@ -55,7 +55,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ company }) => {
         setErrorMsg(res.message || 'Không thể gửi tin nhắn.');
       }
     } catch (err: any) {
-      setErrorMsg(err.message || 'Lỗi kết nối máy chủ.');
+      setErrorMsg(err?.message || 'Không thể kết nối đến máy chủ. Vui lòng thử lại sau.');
     } finally {
       setSubmitting(false);
     }
