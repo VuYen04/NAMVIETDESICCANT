@@ -25,6 +25,7 @@ import { StaffAuthProvider, useStaffAuth } from './context/StaffAuthContext.tsx'
 import { ShieldAlert } from 'lucide-react';
 import { Product, Category, CompanyInfo, ProductPriceTier } from './types/index.ts';
 import { api } from './services/api.ts';
+import { DEFAULT_CATALOG } from './data/defaultCatalog.ts';
 
 function resolveRouteFromLocation(): { view: string; param: string } {
   const hash = window.location.hash.replace(/^#/, '');
@@ -86,6 +87,10 @@ export function AppContent() {
       setPrices(priceData);
     } catch (err) {
       console.error('Failed to fetch catalog data:', err);
+      setProducts(DEFAULT_CATALOG.products);
+      setCategories(DEFAULT_CATALOG.categories);
+      setCompany(DEFAULT_CATALOG.company);
+      setPrices(DEFAULT_CATALOG.prices);
     } finally {
       setLoading(false);
     }

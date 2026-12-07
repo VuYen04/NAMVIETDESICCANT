@@ -24,6 +24,19 @@ import {
 
 const API_BASE = '/api';
 
+async function readJsonResponse<T>(response: Response): Promise<T> {
+  if (!response.ok) {
+    throw new Error(`API request failed with status ${response.status}`);
+  }
+
+  const contentType = response.headers.get('content-type') || '';
+  if (contentType.split(';', 1)[0].trim().toLowerCase() !== 'application/json') {
+    throw new Error(`Expected application/json response, received ${contentType || 'no content type'}`);
+  }
+
+  return response.json();
+}
+
 function getStoredCustomerToken(): string | null {
   try {
     return localStorage.getItem('namviet_customer_token');
@@ -336,7 +349,7 @@ export const api = {
   // Categories
   async getCategories(): Promise<Category[]> {
     const res = await fetch(`${API_BASE}/categories`);
-    const data = await res.json();
+    const data = await readJsonResponse<{ data?: Category[] }>(res);
     return data.data || [];
   },
 
@@ -391,7 +404,10 @@ export const api = {
     if (params?.limit) query.set('limit', String(params.limit));
 
     const res = await fetch(`${API_BASE}/products?${query.toString()}`);
-    const json = await res.json();
+    const json = await readJsonResponse<{
+      data?: Product[];
+      pagination?: { total?: number; page?: number; totalPages?: number };
+    }>(res);
     return {
       products: json.data || [],
       total: json.pagination?.total || 0,
@@ -441,7 +457,7 @@ export const api = {
   // Prices
   async getAllPrices(): Promise<ProductPriceTier[]> {
     const res = await fetch(`${API_BASE}/prices`);
-    const json = await res.json();
+    const json = await readJsonResponse<{ data?: ProductPriceTier[] }>(res);
     return json.data || [];
   },
 
@@ -643,7 +659,7 @@ export const api = {
   // Company Info
   async getCompanyInfo(): Promise<CompanyInfo> {
     const res = await fetch(`${API_BASE}/company`);
-    const json = await res.json();
+    const json = await readJsonResponse<{ data: CompanyInfo }>(res);
     return json.data;
   },
 
